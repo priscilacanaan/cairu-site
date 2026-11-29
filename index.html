@@ -303,7 +303,6 @@ footer{position:relative}
     </div>
     <p class="diet">Tem opções diet. Pergunte no balcão quais sabores estão disponíveis.</p>
   </div>
-  <div class="sempre" id="sempre"></div>
 </section>
 
 <svg class="fall" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 4c-30 24 28 40 0 66"/><path pathLength="1" d="M38 76h44L60 116z"/></svg>
@@ -592,7 +591,7 @@ for (const [grupo, lista] of Object.entries(sabores)) {
     });
     chips.push(c); box.append(c);
   }
-  (grupo === 'De sempre' ? document.getElementById('sempre') : groups).append(h, box);
+  if (grupo !== 'De sempre') groups.append(h, box);
 }
 
 /* entradas */
