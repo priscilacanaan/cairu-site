@@ -229,7 +229,16 @@ footer{position:relative}
 .prices b{color:var(--accent-muted);white-space:nowrap;font-weight:600}
 .menu-list .note{font-size:14px;color:var(--text-secondary);margin:6px 0 14px}
 @media (max-width:900px){.menu-grid{grid-template-columns:1fr}.menu-photo img{max-width:420px;margin:0 auto}}
+.mapa{padding-bottom:20px}
+.pino-cairu span{display:block;width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff6ec;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.mapa-head{max-width:720px;margin:0 auto 30px}
+.mapa-lojas{height:460px;max-width:1100px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid rgba(248,238,223,.18)}
+.mapa-note{max-width:1100px;margin:12px auto 0;font-size:13px;color:var(--text-secondary)}
+.mapa-note a{color:var(--accent-muted)}
+.leaflet-popup-content{font-family:var(--body);font-size:14px;line-height:1.4;margin:10px 12px}
+.leaflet-popup-content b{display:block;font-size:15px;margin-bottom:2px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -477,6 +486,15 @@ footer{position:relative}
   <ul id="lista"></ul>
 </section>
 
+<section id="mapa" class="mapa">
+  <div class="reveal mapa-head">
+    <h2 class="title">Onde estão as lojas</h2>
+    <p class="lede">Os pinos mostram as lojas em Belém e na região. Os endereços completos estão na lista acima.</p>
+  </div>
+  <div id="mapa-lojas" class="mapa-lojas" role="region" aria-label="Mapa com as lojas Cairu"></div>
+  <p class="mapa-note">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>. Localizações aproximadas.</p>
+</section>
+
 <section id="instagram" class="insta">
   <div class="reveal insta-head">
     <h2 class="title">Siga a gente no Instagram</h2>
@@ -489,6 +507,7 @@ footer{position:relative}
 
 <footer>
   <p class="cnpj">Sorveteria Cairu · CNPJ [a confirmar] · [razão social a confirmar]</p>
+  <p class="langs"><a href="index.html">Português</a> · <a href="en/index.html">English</a> · <a href="es/index.html">Español</a></p>
   <div class="legalnav"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a></div>
   <span class="brand"><img src="assets/logo-cairu.png" alt="Cairu" width="600" height="342"></span>
   <a href="https://www.instagram.com/sorveteriacairu/" rel="noopener" target="_blank">Instagram @sorveteriacairu</a>
@@ -591,7 +610,7 @@ for (const [grupo, lista] of Object.entries(sabores)) {
     });
     chips.push(c); box.append(c);
   }
-  if (grupo !== 'De sempre') groups.append(h, box);
+  if (grupo !== 'De sempre' && grupo !== 'Combinações da casa') groups.append(h, box);
 }
 
 /* entradas */
@@ -673,6 +692,40 @@ still.addEventListener('change', e => {
   else play();
 });
 if (still.matches) showFinal(); else play();
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+  const lojasMapa = [
+    ['Estação das Docas', 'Blvd. Castilhos França, 707, Campina', -1.4489001, -48.4997716],
+    ['Aeroporto', 'Aeroporto Internacional de Belém, Val de Cans', -1.3798353, -48.4796119],
+    ['Porto Futuro II', 'Av. Marechal Hermes, Armazém 04, Reduto', -1.4411448, -48.4945271],
+    ['Boulevard Shopping', 'Av. Visc. de Souza Franco, 776, Reduto', -1.4463292, -48.4897197],
+    ['14 de Março', 'Tv. 14 de Março, 1570, Umarizal', -1.4456352, -48.4806133],
+    ['Dom Romualdo', 'Tv. Dom Romualdo de Seixas, 1139, Umarizal', -1.4420030, -48.4840568],
+    ['José Malcher', 'Av. José Malcher, 1234, Nazaré', -1.4512530, -48.4872720],
+    ['Presidente Pernambuco', 'Av. Pres. Pernambuco, 524, Batista Campos', -1.4566006, -48.4937785],
+    ['Pátio Belém', 'Tv. Pe. Eutíquio, 1078, Batista Campos', -1.4581310, -48.4948548],
+    ['Mundurucus', 'Rua dos Mundurucus, 2629, Cremação', -1.4580200, -48.4792208],
+    ['Parque Shopping', 'Rod. Augusto Montenegro, 4300, Parque Verde', -1.3743701, -48.4403978],
+    ['Grão Pará Shopping', 'Av. Mangueirão, 1986, Mangueirão', -1.3811727, -48.4439318],
+    ['Mosqueiro', 'Loteamento Ponta Alegre, Murubira', -1.1323337, -48.4328193],
+    ['Salinas, Maçarico', 'Passarela da praia do Maçarico, Salinas', -0.6094161, -47.3643577]
+  ];
+  const mapa = L.map('mapa-lojas', { scrollWheelZoom: false }).setView([-1.42, -48.47], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(mapa);
+  const pino = L.divIcon({ className: 'pino-cairu', html: '<span></span>', iconSize: [18, 18], iconAnchor: [9, 9] });
+  lojasMapa.forEach(([nome, endereco, lat, lon]) => {
+    L.marker([lat, lon], { icon: pino, alt: 'Loja ' + nome, keyboard: true })
+      .bindPopup('<b>' + nome + '</b>' + endereco)
+      .addTo(mapa);
+  });
+  const bounds = L.latLngBounds(lojasMapa.map(l => [l[2], l[3]]));
+  mapa.fitBounds(bounds, { padding: [30, 30] });
 })();
 </script>
 </body>
