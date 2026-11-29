@@ -38,10 +38,11 @@ a{color:inherit}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,4vw,52px);background:linear-gradient(rgba(18,6,16,.95) 66%,rgba(18,6,16,0))}
 .brand{font:400 30px/1 var(--display);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 nav ul{display:flex;gap:28px;list-style:none;font:400 13px var(--mono)}
-nav ul a{text-decoration:none;color:var(--text-primary);display:inline-block;padding:8px 0;transition:color .3s var(--ease)}
+nav ul a{text-decoration:none;color:var(--text-primary);display:inline-block;padding:8px 0;transition:color .18s var(--ease)}
 nav ul a:hover{color:var(--accent-muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--accent);color:#fff6ec;font:600 16px var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease)}
-.btn:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--accent);color:#fff6ec;font:600 16px var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .2s var(--ease),transform .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--accent-hover);transform:translateY(-2px)}}
+.btn:active,.chip:active,.ghost:active{transform:scale(.97)}
 nav .btn{min-height:44px;padding:8px 18px;font-size:14px}
 
 /* hero: toca sozinho ao abrir a página */
@@ -83,14 +84,15 @@ section h2.title{font:400 clamp(34px,4.6vw,66px)/1.18 var(--display);margin-bott
 .photo{border-radius:28px;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 22px}
-.chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:99px;border:1px solid #8c6a82;background:var(--panel);color:var(--text-primary);font:600 16px var(--body);cursor:pointer;transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease)}
+.chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:99px;border:1px solid #8c6a82;background:var(--panel);color:var(--text-primary);font:600 16px var(--body);cursor:pointer;transition:border-color .18s var(--ease),transform .16s var(--ease),background .18s var(--ease)}
 .chip i{width:16px;height:16px;border-radius:50%;background:var(--c)}
-.chip:hover{transform:translateY(-2px);border-color:var(--text-primary)}
+@media (hover:hover) and (pointer:fine){.chip:hover{transform:translateY(-2px);border-color:var(--text-primary)}}
 .chip[aria-pressed="true"]{background:var(--text-primary);color:var(--canvas)}
 .tasting{display:flex;gap:22px;align-items:center;padding:24px;border-radius:24px;background:var(--panel);min-height:170px}
 .tasting svg{flex:0 0 76px;height:100px}
-.tasting .ball{fill:var(--c,#8c6a82);transition:fill .5s var(--ease)}
-.tasting.pop .ball{animation:land .7s var(--ease)}
+.tasting .ball{fill:var(--c,#8c6a82);transition:fill .2s var(--ease),transform .45s var(--ease)}
+.tasting h3,.tasting p{transition:opacity .15s var(--ease)}
+.tasting.swap h3,.tasting.swap p{opacity:0}
 @keyframes land{0%{transform:translateY(-26px);opacity:0}60%{transform:translateY(3px);opacity:1}100%{transform:none}}
 .tasting h3{font:400 26px/1.3 var(--display)}
 
@@ -136,7 +138,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .combos .head{max-width:760px;margin-bottom:46px}
 .combos ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .combos li{background:var(--canvas);border:1px solid rgba(248,238,223,.16);border-top:6px solid var(--c);border-radius:22px;padding:26px 22px;transition:transform .35s var(--ease)}
-.combos li:hover{transform:translateY(-6px)}
+@media (hover:hover) and (pointer:fine){.combos li:hover{transform:translateY(-6px)}}
 .combos li i{display:block;width:56px;height:56px;border-radius:50%;background:var(--c);margin-bottom:18px;animation:breathe 6s var(--ease-soft) -2s infinite}
 .combos li h3{font:400 30px/1.25 var(--display);margin-bottom:8px}
 .combos li strong{display:block;color:var(--accent-muted);font-weight:600;margin-bottom:10px}
@@ -171,7 +173,7 @@ footer .brand img{height:70px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-*,*::before,*::after{animation:none!important;transition:none!important}
+*,*::before,*::after{animation:none!important;transition-property:color,background-color,border-color,opacity!important;transition-duration:.15s!important;transition-delay:0s!important}
 .reveal>*{opacity:1;transform:none}
 .fall path{stroke-dashoffset:0}
 }
@@ -197,7 +199,11 @@ html{scroll-behavior:auto}
 .cookies{position:fixed;left:16px;right:auto;bottom:16px;z-index:40;width:min(420px,calc(100vw - 32px));margin:0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:20px;background:#1B0B19;border:1px solid rgba(248,238,223,.2);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:15px}
 .cookies p{margin:0;flex:1 1 320px;color:var(--text-secondary)}
 .cookies a{color:var(--accent-muted)}
-.cookies[hidden]{display:none}
+.cookies[open]{display:flex;animation:ck .25s var(--ease)}
+@keyframes ck{from{opacity:0;transform:translateY(12px)}}
+.cookies:not([open]){display:none}
+.cookies form{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:900px){.navbtns .btn{padding:8px 14px;font-size:13px}}
 footer{position:relative}
 .insta{padding-top:clamp(40px,5vw,70px);text-align:center}
@@ -208,6 +214,7 @@ footer{position:relative}
 .insta-note{margin:18px auto 0;max-width:60ch;font-size:13px;color:var(--text-secondary)}
 .insta-note a{color:var(--accent-muted)}
 .cnpj{position:absolute;left:16px;bottom:12px;margin:0;font-size:13px;color:var(--text-secondary)}
+.idle-off *,.idle-off *::before,.idle-off *::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -341,7 +348,6 @@ footer{position:relative}
 <section id="lojas" class="stores">
   <div class="head">
     <div class="reveal"><h2 class="title">Encontre a Cairu mais perto</h2><p class="lede">Escolha a loja e abra o caminho no mapa.</p></div>
-    <img src="assets/fachada.jpg" alt="Fachada inteira de uma loja Cairu com letreiro vermelho, balcão e atendimento" width="1618" height="1242" loading="lazy">
   </div>
   <ul id="lista"></ul>
 </section>
@@ -363,16 +369,19 @@ footer{position:relative}
   <a href="https://www.instagram.com/sorveteriacairu/" rel="noopener" target="_blank">Instagram @sorveteriacairu</a>
 </footer>
 
-<div id="cookies" class="cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos só o armazenamento do seu navegador para lembrar que você viu este aviso. Não usamos cookies de anúncio. <a href="privacidade.html">Política de privacidade</a></p>
-  <button class="btn" type="button" id="cookie-ok">Entendi</button>
-</div>
+<dialog id="cookies" class="cookies" aria-labelledby="ck-title" aria-describedby="ck-desc">
+  <h2 id="ck-title" class="sr">Aviso de cookies</h2>
+  <p id="ck-desc">Usamos só o armazenamento do seu navegador para lembrar que você viu este aviso. Não usamos cookies de anúncio. <a href="privacidade.html">Política de privacidade</a></p>
+  <form method="dialog"><button class="btn" type="submit" id="cookie-ok">Entendi</button></form>
+</dialog>
 
 <script>
 (() => {
 const aviso = document.getElementById('cookies');
-try { if (!localStorage.getItem('cairu-aviso')) aviso.hidden = false; } catch (e) { aviso.hidden = false; }
-document.getElementById('cookie-ok').addEventListener('click', () => { try { localStorage.setItem('cairu-aviso', '1'); } catch (e) {} aviso.hidden = true; });
+let jaVisto = false;
+try { jaVisto = !!localStorage.getItem('cairu-aviso'); } catch (e) {}
+if (!jaVisto) aviso.show();
+aviso.addEventListener('close', () => { try { localStorage.setItem('cairu-aviso', '1'); } catch (e) {} });
 'use strict';
 const lojas = [
 ['Estação das Docas','Blvd. Castilhos França, 707, Campina, Belém'],
@@ -434,6 +443,7 @@ const sabores = {
 const tasting = document.querySelector('.tasting');
 const groups = document.getElementById('groups');
 const chips = [];
+let swapT;
 for (const [grupo, lista] of Object.entries(sabores)) {
   const h = document.createElement('h3'); h.textContent = grupo;
   const box = document.createElement('div'); box.className = 'chips'; box.setAttribute('role','group'); box.setAttribute('aria-label', grupo);
@@ -443,9 +453,16 @@ for (const [grupo, lista] of Object.entries(sabores)) {
     c.addEventListener('click', () => {
       chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
       tasting.style.setProperty('--c', cor);
-      tasting.querySelector('h3').textContent = nome;
-      tasting.querySelector('p').textContent = desc;
-      tasting.classList.remove('pop'); void tasting.offsetWidth; tasting.classList.add('pop');
+      const ball = tasting.querySelector('.ball');
+      ball.style.transition = 'none'; ball.style.transform = 'translateY(-26px)'; void ball.getBoundingClientRect();
+      ball.style.transition = ''; ball.style.transform = '';
+      clearTimeout(swapT);
+      tasting.classList.add('swap');
+      swapT = setTimeout(() => {
+        tasting.querySelector('h3').textContent = nome;
+        tasting.querySelector('p').textContent = desc;
+        tasting.classList.remove('swap');
+      }, 150);
     });
     chips.push(c); box.append(c);
   }
@@ -489,7 +506,7 @@ function render(p) {
     const op = Math.round(inO * outO * 100) / 100;
     const k = clamp((p - b.a) / .09, 0, 1);
     if (op !== b.op) { b.el.style.opacity = op; b.el.style.visibility = op > 0 ? 'visible' : 'hidden'; b.op = op; }
-    if (k !== b.k) { b.el.style.setProperty('--k', k.toFixed(3)); b.k = k; }
+    if (k !== b.k) { const v = k.toFixed(3); b.el.style.setProperty('--k', v); b.el.querySelectorAll('.w').forEach(w => w.style.setProperty('--k', v)); b.k = k; }
   });
   actions.classList.toggle('on', p > .82);
 }
@@ -523,6 +540,8 @@ document.getElementById('replay').addEventListener('click', play);
 new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (mode !== 'play') return; if (onScreen) run(); else stop(); }, {threshold:.15}).observe(hero);
 document.addEventListener('visibilitychange', () => { if (mode !== 'play') return; if (document.hidden) stop(); else run(); });
 
+const ociosas = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle-off', !e.isIntersecting)), {rootMargin: '200px 0px'});
+['#historia', '#combinacoes', '#perguntas'].forEach(sel => { const el = document.querySelector(sel); if (el) ociosas.observe(el); });
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 still.addEventListener('change', e => {
   if (e.matches) { showFinal(); document.querySelectorAll('.reveal,.fall').forEach(el => el.classList.add('in')); }
