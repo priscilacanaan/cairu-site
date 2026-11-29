@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairu | Sorvetes de frutas da Amazônia em Belém</title>
+<meta name="description" content="Sorvetes e picolés de frutas da Amazônia e sabores de sempre, em Belém desde 1964. Encontre a Cairu mais perto de você.">
+<meta name="theme-color" content="#24101F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 16h14L16 31z' fill='%23F2B21B'/%3E%3Ccircle cx='16' cy='11' r='9' fill='%23F8EEDF'/%3E%3C/svg%3E">
+<!-- DEPLOY STEP: preencher com o endereço final -->
+<meta property="og:title" content="Cairu | Sorvetes de frutas da Amazônia em Belém">
+<meta property="og:image" content="assets/hero-ending.jpg">
+<meta property="og:url" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Figtree:wght@400;600&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#24101F;--panel:#35192E;--accent:#D62027;--accent-hover:#B5171D;--accent-muted:#F2B21B;--text-secondary:#D9C4B4;--text-primary:#F8EEDF;
+--display:'Shrikhand',Georgia,serif;--body:'Figtree',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;
+--ease:cubic-bezier(.22,.8,.24,1);--ease-soft:cubic-bezier(.45,.05,.35,1);
+--tshadow:0 1px 2px rgba(14,4,12,.95),0 3px 12px rgba(14,4,12,.78),0 10px 44px rgba(14,4,12,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--text-primary);font:400 18px/1.6 var(--body);animation:pagein .8s var(--ease) both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-muted);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:30;background:var(--text-primary);color:var(--canvas);padding:10px 16px;border-radius:8px}
+.skip:focus{top:12px}
+
+/* fundo único */
+.ambient{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 25% 30%,rgba(120,40,100,.38),transparent 70%),radial-gradient(35% 30% at 78% 70%,rgba(242,178,27,.09),transparent 70%),radial-gradient(30% 30% at 70% 15%,rgba(40,110,70,.12),transparent 70%);animation:drift 70s var(--ease-soft) -12s infinite alternate}
+@keyframes drift{to{transform:translate3d(6%,-5%,0) scale(1.08)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,4vw,52px);background:linear-gradient(rgba(18,6,16,.95) 66%,rgba(18,6,16,0))}
+.brand{font:400 30px/1 var(--display);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav ul{display:flex;gap:28px;list-style:none;font:400 13px var(--mono)}
+nav ul a{text-decoration:none;color:var(--text-primary);display:inline-block;padding:8px 0;transition:color .3s var(--ease)}
+nav ul a:hover{color:var(--accent-muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--accent);color:#fff6ec;font:600 16px var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{background:var(--accent-hover);transform:translateY(-2px)}
+nav .btn{min-height:44px;padding:8px 18px;font-size:14px}
+
+/* hero: toca sozinho ao abrir a página */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
+.media,.poster,.media video{position:absolute;inset:0;width:100%;height:100%}
+.poster{background:var(--canvas) 70% 45%/cover no-repeat}
+.media video{object-fit:cover;object-position:70% 45%;opacity:0;transition:opacity .5s var(--ease)}
+.hero.video-ready video{opacity:1}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,4,12,.72),rgba(14,4,12,.45) 36%,rgba(14,4,12,0) 62%)}
+.copy{position:absolute;left:clamp(20px,6vw,100px);top:96px;bottom:24px;width:min(46vw,660px);display:flex;flex-direction:column;justify-content:center;gap:24px;text-shadow:var(--tshadow)}
+.bands{display:grid}
+.band{grid-area:1/1;align-self:end;opacity:0;visibility:hidden}
+.band h1,.band h2,.big{font:400 clamp(34px,4.4vw,70px)/1.14 var(--display)}
+.band .long{font-size:clamp(30px,3.6vw,56px)}
+.w{display:inline-block;--kc:clamp(0,calc((var(--k,0) - var(--th,0))*2.8),1);opacity:var(--kc)}
+.fx-drop .w{transform:translateY(calc((1 - var(--kc))*-30px))}
+.fx-fruit .w{transform:translateX(calc((1 - var(--kc))*-44px)) rotate(calc((1 - var(--kc))*-5deg))}
+.fx-fruit .w:nth-child(even){color:var(--accent-muted)}
+.fx-depth h2{transform-origin:left center;transform:scale(calc(.82 + .18*var(--k,0)))}
+.fx-depth .w{--kc:clamp(0,calc(var(--k,0)*1.3),1)}
+.fx-rise .w{transform:translateY(calc((1 - var(--kc))*26px))}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;text-shadow:none;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.actions.on{opacity:1;visibility:visible}
+.ghost{min-height:48px;padding:10px 20px;border-radius:99px;border:1px solid rgba(248,238,223,.5);background:transparent;color:var(--text-primary);font:600 15px var(--body);cursor:pointer}
+
+/* seções */
+section{position:relative;padding:clamp(56px,7vw,96px) clamp(20px,6vw,110px)}
+section h2.title{font:400 clamp(34px,4.6vw,66px)/1.18 var(--display);margin-bottom:22px}
+.kicker{font:400 13px var(--mono);color:var(--accent-muted);margin-bottom:14px}
+.lede{max-width:48ch;color:var(--text-secondary)}
+.reveal>*{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in>*{opacity:1;transform:none}
+.reveal>*:nth-child(2){transition-delay:.09s}.reveal>*:nth-child(3){transition-delay:.18s}.reveal>*:nth-child(4){transition-delay:.27s}.reveal>*:nth-child(5){transition-delay:.36s}
+.fall{display:block;margin:0 auto;width:120px;height:120px;fill:none;stroke:var(--accent-muted);stroke-width:2;stroke-linecap:round;opacity:.75}
+.fall path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease)}
+.fall.in path{stroke-dashoffset:0}
+
+.flavors{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.photo{border-radius:28px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 22px}
+.chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:99px;border:1px solid #8c6a82;background:var(--panel);color:var(--text-primary);font:600 16px var(--body);cursor:pointer;transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease)}
+.chip i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.chip:hover{transform:translateY(-2px);border-color:var(--text-primary)}
+.chip[aria-pressed="true"]{background:var(--text-primary);color:var(--canvas)}
+.tasting{display:flex;gap:22px;align-items:center;padding:24px;border-radius:24px;background:var(--panel);min-height:170px}
+.tasting svg{flex:0 0 76px;height:100px}
+.tasting .ball{fill:var(--c,#8c6a82);transition:fill .5s var(--ease)}
+.tasting.pop .ball{animation:land .7s var(--ease)}
+@keyframes land{0%{transform:translateY(-26px);opacity:0}60%{transform:translateY(3px);opacity:1}100%{transform:none}}
+.tasting h3{font:400 26px/1.3 var(--display)}
+
+.story{text-align:center}.story .lede{margin:0 auto;max-width:56ch;font-size:21px}
+.story .year{font:400 clamp(90px,13vw,200px)/1 var(--display);color:var(--accent-muted);animation:breathe 7s var(--ease-soft) -2s infinite}
+@keyframes breathe{50%{opacity:.72}}
+
+.proof{text-align:center}
+.proof ol{list-style:none;max-width:900px;margin:40px auto 0}
+.proof li{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:baseline;text-align:left;padding:28px 0;border-top:1px solid rgba(248,238,223,.18)}
+.proof li b{font:400 30px var(--display);color:var(--accent-muted)}
+
+.bread{display:grid;grid-template-columns:1fr 1.25fr;gap:0;align-items:center;padding-right:0}
+.bread .photo{border-radius:28px 0 0 28px;aspect-ratio:4/3}
+.bread>div:first-child{padding-right:40px}
+
+.treat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start;max-width:1200px;margin:0 auto}
+.treat .float{width:min(300px,60vw);animation:float 6s var(--ease-soft) -1.5s infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+details{border-bottom:1px solid rgba(248,238,223,.2);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:48px}
+details p{padding-bottom:18px;color:var(--text-secondary);max-width:56ch}
+
+.stores{background:var(--text-primary);color:#2c1226;border-radius:40px 40px 0 0}
+.stores .head{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between;margin-bottom:50px}
+.stores .head img{width:min(640px,100%);height:auto}
+.stores .lede{color:#593a50}
+.stores ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 36px}
+.stores li{padding:22px 0;border-top:1px solid rgba(44,18,38,.2)}
+.stores h3{font:600 19px var(--body)}
+.stores li p{font-size:15px;color:#593a50}
+.stores li a{display:inline-flex;align-items:center;min-height:44px;font:400 13px var(--mono);color:#a8141a}
+footer{background:#170914;padding:50px clamp(20px,6vw,110px);color:var(--text-secondary);font-size:15px;display:grid;gap:10px}
+
+.frost{position:fixed;inset:0;pointer-events:none;z-index:1}
+.frost i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--text-primary);opacity:.16;animation:snow 22s linear infinite}
+@keyframes snow{from{transform:translateY(-10vh)}to{transform:translateY(110vh)}}
+.frost i:nth-child(1){left:8%;animation-delay:-3s}.frost i:nth-child(2){left:23%;animation-delay:-14s;animation-duration:29s}.frost i:nth-child(3){left:47%;animation-delay:-8s}.frost i:nth-child(4){left:66%;animation-delay:-19s;animation-duration:33s}.frost i:nth-child(5){left:81%;animation-delay:-11s;animation-duration:26s}.frost i:nth-child(6){left:93%;animation-delay:-6s}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+
+.flavors{align-items:start}.shots{display:grid;gap:14px}.shots img{width:100%;height:auto}
+.combos{background:var(--panel)}
+.combos .head{max-width:760px;margin-bottom:46px}
+.combos ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.combos li{background:var(--canvas);border:1px solid rgba(248,238,223,.16);border-top:6px solid var(--c);border-radius:22px;padding:26px 22px;transition:transform .35s var(--ease)}
+.combos li:hover{transform:translateY(-6px)}
+.combos li i{display:block;width:56px;height:56px;border-radius:50%;background:var(--c);margin-bottom:18px;animation:breathe 6s var(--ease-soft) -2s infinite}
+.combos li h3{font:400 30px/1.25 var(--display);margin-bottom:8px}
+.combos li strong{display:block;color:var(--accent-muted);font-weight:600;margin-bottom:10px}
+.combos li p{color:var(--text-secondary);font-size:16px}
+.takeaway{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;max-width:1200px;margin:0 auto}
+.takeaway img{width:100%;border-radius:28px}
+@media (max-width:1100px){.combos ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.combos ul{grid-template-columns:1fr}}
+.groups h3{font:400 13px var(--mono);color:var(--accent-muted);margin-top:26px}
+.groups .chips{margin:10px 0 0}
+.groups+.tasting{margin-top:26px}
+.diet{margin-top:22px;padding:18px 22px;border:1px dashed var(--accent-muted);border-radius:18px}
+.proof .row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center;max-width:1100px;margin:30px auto 0}
+.proof .row ol{margin:0}
+.proof .row img{border-radius:24px;transform:rotate(-3deg)}
+.brand img{height:54px;width:auto}
+footer .brand img{height:70px}
+@media (pointer:coarse){nav ul a,summary{min-height:44px}}
+@media (max-width:900px){nav{background:linear-gradient(rgba(18,6,16,.96) 68%,rgba(18,6,16,0))}section{scroll-margin-top:40px}.flavors,.bread,.treat,.proof .row,.takeaway{grid-template-columns:1fr}.takeaway img{max-width:420px;margin:0 auto}.proof .row img{max-width:280px;margin:0 auto}.bread{padding-right:clamp(20px,6vw,110px);gap:30px}.bread .photo{border-radius:28px}.bread>div:first-child{padding-right:0}.treat .float{margin:0 auto}nav ul{display:none}}
+@media (min-aspect-ratio:2/1){.media video{object-position:70% 20%}.poster{background-position:70% 20%}}
+
+@media (max-height:720px) and (min-width:721px){.copy{gap:14px;top:84px;bottom:12px}.band h1,.band h2{font-size:clamp(28px,5.6vh,46px)}}
+/* telas estreitas: vídeo em cima, texto embaixo */
+@media (max-width:720px),(orientation:portrait) and (max-width:1024px){
+.hero{height:auto;min-height:0;overflow:visible}
+.media{position:relative;height:56vh;height:56svh;min-height:340px;overflow:hidden}
+.poster{background-position:74% 50%}
+.media video{object-position:74% 50%}
+.scrim{display:none}
+.copy{position:static;width:auto;padding:24px 20px 10px;justify-content:flex-start}
+.band{align-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.reveal>*{opacity:1;transform:none}
+.fall path{stroke-dashoffset:0}
+}
+
+
+#levar{padding-bottom:40px}
+#perguntas{padding-top:40px}
+.sempre{grid-column:1/-1;margin-top:10px}
+.sempre h3{font:400 13px var(--mono);color:var(--accent-muted);margin-top:0}
+.sempre .chips{margin:10px 0 0}
+
+.navbtns{display:flex;gap:10px;align-items:center}
+.btn.ifood{background:#EA1D2C}
+.btn.ifood:hover{background:#C4141F}
+.wide{margin:0 clamp(20px,6vw,110px) clamp(40px,5vw,70px)}
+.wide img{width:100%;height:auto;border-radius:28px}
+.legal{max-width:880px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,6vw,110px)}
+.legal h2{font:400 clamp(30px,3.6vw,48px)/1.2 var(--display);margin-bottom:18px}
+.legal p{color:var(--text-secondary);margin-bottom:14px;font-size:16px}
+.legal strong{color:var(--text-primary)}
+.legalnav{display:flex;flex-wrap:wrap;gap:18px}
+.legalnav a{color:var(--text-primary);min-height:44px;display:inline-flex;align-items:center}
+.cookies{position:fixed;left:16px;right:auto;bottom:16px;z-index:40;width:min(420px,calc(100vw - 32px));margin:0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:20px;background:#1B0B19;border:1px solid rgba(248,238,223,.2);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:15px}
+.cookies p{margin:0;flex:1 1 320px;color:var(--text-secondary)}
+.cookies a{color:var(--accent-muted)}
+.cookies[hidden]{display:none}
+@media (max-width:900px){.navbtns .btn{padding:8px 14px;font-size:13px}}
+footer{position:relative}
+.insta{padding-top:clamp(40px,5vw,70px);text-align:center}
+.insta-head{max-width:640px;margin:0 auto 30px}
+.insta-head .lede{margin:0 auto}
+.insta-head .lede a{color:var(--accent-muted)}
+.insta-frame{display:block;width:min(540px,100%);height:560px;margin:0 auto;border:0;border-radius:20px;background:var(--panel)}
+.insta-note{margin:18px auto 0;max-width:60ch;font-size:13px;color:var(--text-secondary)}
+.insta-note a{color:var(--accent-muted)}
+.cnpj{position:absolute;left:16px;bottom:12px;margin:0;font-size:13px;color:var(--text-secondary)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="ambient" aria-hidden="true"></div>
+<div class="frost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<nav aria-label="Principal">
+  <a class="brand" href="#main"><img src="assets/logo-cairu.png" alt="Cairu" width="600" height="342"></a>
+  <ul>
+    <li><a href="#combinacoes">Combinações</a></li>
+    <li><a href="#sabores">Sabores</a></li>
+    <li><a href="#historia">História</a></li>
+    <li><a href="#pao">Pão delícia</a></li>
+    <li><a href="#perguntas">Perguntas</a></li>
+  </ul>
+  <div class="navbtns">
+    <a class="btn ifood" href="https://www.ifood.com.br/delivery/belem-pa/cairu-sorveteria-umarizal/21fdb2f0-23c7-471b-8f52-347c27dd786c" target="_blank" rel="noopener">Peça no iFood</a>
+    <a class="btn" href="#lojas">Lojas</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<header class="hero" id="hero">
+  <div class="media" aria-hidden="true">
+    <div class="poster"></div>
+    <video id="video" muted playsinline preload="none" tabindex="-1"></video>
+    <div class="scrim"></div>
+  </div>
+  <div class="copy">
+    <div class="bands">
+      <div class="band fx-drop" data-a="0" data-b="0.24"><h1 data-split>Já deu água na boca?</h1></div>
+      <div class="band fx-fruit" data-a="0.25" data-b="0.50"><h2 data-split>Bacuri. Cupuaçu. Taperebá. Açaí.</h2></div>
+      <div class="band fx-depth" data-a="0.51" data-b="0.75"><h2 class="long" data-split>O sabor da Amazônia, feito em Belém desde 1964.</h2></div>
+      <div class="band fx-rise" data-a="0.76" data-b="1"><h2 class="long" data-split>Sua casquinha está esperando.</h2></div>
+    </div>
+    <div class="actions" id="actions">
+      <a class="btn" href="https://wa.me/5591985840812?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Faça sua encomenda</a>
+      <button class="ghost" type="button" id="replay">Ver de novo</button>
+    </div>
+  </div>
+</header>
+
+<section id="combinacoes" class="combos">
+  <div class="head reveal">
+    <h2 class="title">Combinações da casa</h2>
+    <p class="lede">São os sabores que juntam ingredientes do Pará do jeito da Cairu. Se é a sua primeira vez, comece por aqui.</p>
+  </div>
+  <ul class="reveal">
+    <li style="--c:#B98555"><i aria-hidden="true"></i><h3>Carimbó</h3><strong>Castanha do Pará com doce de cupuaçu</strong><p>O cremoso da castanha encontra o azedinho doce do cupuaçu. Cada colherada alterna os dois.</p></li>
+    <li style="--c:#A9719A"><i aria-hidden="true"></i><h3>Mestiço</h3><strong>Açaí com tapioca</strong><p>O roxo encorpado do açaí ao lado do branco macio da tapioca. Dois favoritos na mesma casquinha.</p></li>
+    <li style="--c:#7D3A5C"><i aria-hidden="true"></i><h3>Paraense</h3><strong>Açaí com farinha de tapioca</strong><p>Açaí com os grãozinhos da farinha de tapioca, do jeito que muita gente toma açaí no Pará.</p></li>
+    <li style="--c:#F6F0E1"><i aria-hidden="true"></i><h3>Tapioca</h3><strong>O sabor clarinho da mandioca</strong><p>Suave e cremoso, vai bem sozinho e combina com açaí e frutas azedinhas.</p></li>
+  </ul>
+</section>
+
+<figure class="wide"><img src="assets/potes.jpg" alt="Potes de sorvete Cairu empilhados com sabores como Bacuri, Açaí, Tapioca e Mestiço" width="1400" height="1048" loading="lazy"></figure>
+
+<section id="sabores" class="flavors">
+  <div class="shots">
+    <div class="photo"><img src="assets/frutas.jpg" alt="Cupuaçu, bacuri, taperebá e açaí sobre uma mesa roxa" width="1600" height="1195" loading="lazy"></div>
+    <div class="photo"><img src="assets/vitrine.jpg" alt="Vitrine da Cairu com várias cubas de sorvete coloridas" width="1195" height="496" loading="lazy"></div>
+  </div>
+  <div class="reveal">
+    <h2 class="title">Nunca ouviu falar? Melhor ainda.</h2>
+    <p class="lede">Toque em um sabor para conhecer antes de chegar ao balcão.</p>
+    <div class="groups" id="groups"></div>
+    <div class="tasting" aria-live="polite">
+      <svg viewBox="0 0 76 100" aria-hidden="true"><path d="M16 48h44L38 98z" fill="#D9A15B"/><path class="ball" d="M12 48c-6-2-4-10 1-11C12 18 24 6 38 6s26 12 25 31c5 1 7 9 1 11z"/></svg>
+      <div><h3>Qual vai ser?</h3><p>Escolha um sabor acima.</p></div>
+    </div>
+    <p class="diet">Tem opções diet. Pergunte no balcão quais sabores estão disponíveis.</p>
+  </div>
+  <div class="sempre" id="sempre"></div>
+</section>
+
+<svg class="fall" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 4c-30 24 28 40 0 66"/><path pathLength="1" d="M38 76h44L60 116z"/></svg>
+
+<section id="historia" class="story">
+  <div class="reveal">
+    <p class="year">1964</p>
+    <h2 class="title">Uma história de gerações</h2>
+    <p class="lede">Um menino de 13 anos saiu sozinho do Líbano e chegou a Belém. Casou com uma paraense. A família aprendeu a olhar para as frutas da região, e em 1964 abriu a primeira loja, no Reduto.</p>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="reveal"><h2 class="title">Orgulho paraense</h2></div>
+  <div class="row">
+  <img src="assets/picole.jpg" alt="Mão segurando um picolé Cairu sabor Paraense" loading="lazy">
+  <ol class="reveal">
+    <li><b>2024</b><span>Patrimônio de natureza material e imaterial da sociedade paraense.</span></li>
+    <li><b>2024</b><span>Açaí citado pelo TasteAtlas entre os sorvetes mais icônicos do mundo.</span></li>
+    <li><b>2021</b><span>32º lugar no Gelato Festival World Masters.</span></li>
+  </ol>
+  </div>
+</section>
+
+<section id="pao" class="bread">
+  <div class="reveal">
+    <p class="kicker">da padaria</p>
+    <h2 class="title">Tem festa? Tem pão delícia.</h2>
+    <p class="lede">Presença querida nas festas de família e nos aniversários.</p>
+    <a class="btn pao-btn" href="https://wa.me/5591985840812?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda%20de%20p%C3%A3o%20del%C3%ADcia." target="_blank" rel="noopener">Faça sua encomenda</a>
+  </div>
+  <div class="photo"><img src="assets/pao-delicia.jpg" alt="Pães delícia macios empilhados em uma tábua de madeira" width="1600" height="1195" loading="lazy"></div>
+</section>
+
+<section id="levar">
+  <div class="takeaway">
+    <img src="assets/isopor.jpg" alt="Duas caixas de isopor com a logo da Cairu na frente de uma sacola de papel" width="702" height="936" loading="lazy">
+    <div class="reveal">
+      <h2 class="title">Leve a Cairu com você</h2>
+      <p class="lede">No isopor com a nossa logo, o sabor do Pará segue para a casa, para a festa ou para a mala. Pergunte na loja sobre as opções para levar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="treat">
+    <img class="float" src="assets/casquinha-picole.png" alt="Casquinha com sorvete de açaí e creme, ao lado de um picolé amarelo" loading="lazy">
+    <div class="reveal">
+      <h2 class="title">Antes de provar</h2>
+      <details><summary>Não conheço as frutas. Por onde começo?</summary><p>Comece por bacuri, cupuaçu e taperebá, ou peça uma sugestão no balcão.</p></details>
+      <details><summary>Tem sabores tradicionais?</summary><p>Tem. Frutas da Amazônia e sabores de sempre dividem o balcão.</p></details>
+      <details><summary>Onde encontro?</summary><p>Em lojas e quiosques de Belém, com pontos na Estação das Docas e no aeroporto, e também em Salinas e Mosqueiro.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="lojas" class="stores">
+  <div class="head">
+    <div class="reveal"><h2 class="title">Encontre a Cairu mais perto</h2><p class="lede">Escolha a loja e abra o caminho no mapa.</p></div>
+    <img src="assets/fachada.jpg" alt="Fachada inteira de uma loja Cairu com letreiro vermelho, balcão e atendimento" width="1618" height="1242" loading="lazy">
+  </div>
+  <ul id="lista"></ul>
+</section>
+
+<section id="instagram" class="insta">
+  <div class="reveal insta-head">
+    <h2 class="title">Siga a gente no Instagram</h2>
+    <p class="lede">As novidades, os sabores da semana e os bastidores da fábrica estão em <a href="https://www.instagram.com/sorveteriacairu/" target="_blank" rel="noopener">@sorveteriacairu</a>.</p>
+  </div>
+  <iframe class="insta-frame" src="https://www.instagram.com/sorveteriacairu/embed/" title="Publicações do Instagram @sorveteriacairu" loading="lazy" scrolling="no"></iframe>
+  <p class="insta-note">O quadro é fornecido pelo Instagram, que pode registrar dados de quem o visualiza. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p class="cnpj">Sorveteria Cairu · CNPJ [a confirmar] · [razão social a confirmar]</p>
+  <div class="legalnav"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a></div>
+  <span class="brand"><img src="assets/logo-cairu.png" alt="Cairu" width="600" height="342"></span>
+  <a href="https://www.instagram.com/sorveteriacairu/" rel="noopener" target="_blank">Instagram @sorveteriacairu</a>
+</footer>
+
+<div id="cookies" class="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos só o armazenamento do seu navegador para lembrar que você viu este aviso. Não usamos cookies de anúncio. <a href="privacidade.html">Política de privacidade</a></p>
+  <button class="btn" type="button" id="cookie-ok">Entendi</button>
+</div>
+
+<script>
+(() => {
+const aviso = document.getElementById('cookies');
+try { if (!localStorage.getItem('cairu-aviso')) aviso.hidden = false; } catch (e) { aviso.hidden = false; }
+document.getElementById('cookie-ok').addEventListener('click', () => { try { localStorage.setItem('cairu-aviso', '1'); } catch (e) {} aviso.hidden = true; });
+'use strict';
+const lojas = [
+['Estação das Docas','Blvd. Castilhos França, 707, Campina, Belém'],
+['Aeroporto','Aeroporto Internacional de Belém, Av. Pará, Val de Cans'],
+['Porto Futuro II','Av. Marechal Hermes, Armazém 04, Quiosque 03, Reduto'],
+['Boulevard Shopping','Av. Visc. de Souza Franco, 776, 412, Reduto'],
+['14 de Março','Tv. 14 de Março, 1570, Umarizal'],
+['Dom Romualdo','Tv. Dom Romualdo de Seixas, 1139, Umarizal'],
+['José Malcher','Av. José Malcher, 1234, Nazaré'],
+['Presidente Pernambuco','Av. Pres. Pernambuco, 524, Batista Campos'],
+['Pátio Belém, 1º piso','Tv. Pe. Eutíquio, 1078, Loja 152/3, Batista Campos'],
+['Pátio Belém, 3º piso','Tv. Pe. Eutíquio, 1078, Quiosque, Batista Campos'],
+['Mundurucus','Rua dos Mundurucus, 2629, Cremação'],
+['Parque Shopping','Rod. Augusto Montenegro, 4300, Loja 2025, Parque Verde'],
+['Grão Pará Shopping','Av. Mangueirão, 1986, Loja 1047/1048, Mangueirão'],
+['Mosqueiro','Loteamento Ponta Alegre, 28, Murubira'],
+['Salinas, Maçarico','Quiosque 01, passarela da praia do Maçarico, Salinas']];
+const ul = document.getElementById('lista');
+for (const [n, e] of lojas) {
+  const li = document.createElement('li');
+  const h = document.createElement('h3'); h.textContent = n;
+  const p = document.createElement('p'); p.textContent = e;
+  const a = document.createElement('a'); a.textContent = 'Ver no mapa';
+  a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sorveteria Cairu ' + e + ', PA');
+  a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Ver no mapa: ' + n);
+  li.append(h, p, a); ul.append(li);
+}
+
+/* sabores: [nome, cor, descrição] */
+const sabores = {
+'Da Amazônia': [
+['Açaí','#6B2352','Encorpado e terroso, do jeito que o Pará conhece.'],
+['Bacaba','#8A5A7E','Fruto de palmeira da Amazônia, cremoso e suave.'],
+['Bacuri','#F4E7C1','Polpa branca, perfumada e cremosa, doce com um toque ácido.'],
+['Castanha do Pará','#D8BE8E','A castanha da floresta em forma de sorvete cremoso.'],
+['Cupuaçu','#EBDDB5','Parente do cacau. Aroma forte, sabor azedinho e muito cremoso.'],
+['Graviola','#E8EBC8','Doce e perfumada, com um fundo azedinho.'],
+['Mangaba','#F0D68A','Fruta delicada, de sabor doce e levemente ácido.'],
+['Muruci','#E9C84A','Pequeno, amarelo e intenso. Tem um perfume que não se esquece.'],
+['Taperebá','#F2B21B','Em outras regiões se chama cajá. Amarelo, cítrico e refrescante.'],
+['Uxi','#C98A3D','Fruta da floresta, de sabor marcante e levemente doce.']],
+'Combinações da casa': [
+['Carimbó','#B98555','Castanha do Pará com doce de cupuaçu.'],
+['Mestiço','#A9719A','Açaí com tapioca. O encontro de dois favoritos.'],
+['Paraense','#7D3A5C','Açaí com farinha de tapioca.'],
+['Tapioca','#F6F0E1','Clarinho e macio, com o gosto da tapioca.']],
+'De sempre': [
+['Ameixa','#8E3B56','Doce e com o gosto marcante da ameixa.'],
+['Amendoim','#C89A62','Para quem não abre mão do amendoim.'],
+['Céu azul','#74CBEA','Aquele azul que chama o olhar na vitrine.'],
+['Chocolate','#7A4A2E','O clássico que sempre acompanha as frutas.'],
+['Chocolate belga','#4E2A1A','Chocolate de sabor mais intenso.'],
+['Chocolate com menta','#9FD6B0','Chocolate com o frescor da menta.'],
+['Coco','#FBF7EE','Branco, cremoso e conhecido de todo mundo.'],
+['Doce de leite','#C77B35','Doce, macio e com gosto de infância.'],
+['Kinder Ovo','#E8C9A0','Um dos queridos do balcão.'],
+['Queijo','#F3D77A','O queijo em versão gelada e cremosa.'],
+['Trufas','#5A2E24','Para quem gosta de chocolate bem encorpado.']]};
+const tasting = document.querySelector('.tasting');
+const groups = document.getElementById('groups');
+const chips = [];
+for (const [grupo, lista] of Object.entries(sabores)) {
+  const h = document.createElement('h3'); h.textContent = grupo;
+  const box = document.createElement('div'); box.className = 'chips'; box.setAttribute('role','group'); box.setAttribute('aria-label', grupo);
+  for (const [nome, cor, desc] of lista) {
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.style.setProperty('--c', cor); c.setAttribute('aria-pressed','false');
+    c.append(document.createElement('i'), nome);
+    c.addEventListener('click', () => {
+      chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+      tasting.style.setProperty('--c', cor);
+      tasting.querySelector('h3').textContent = nome;
+      tasting.querySelector('p').textContent = desc;
+      tasting.classList.remove('pop'); void tasting.offsetWidth; tasting.classList.add('pop');
+    });
+    chips.push(c); box.append(c);
+  }
+  (grupo === 'De sempre' ? document.getElementById('sempre') : groups).append(h, box);
+}
+
+/* entradas */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.2});
+document.querySelectorAll('.reveal,.fall').forEach(el => io.observe(el));
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+
+/* hero */
+const hero = document.getElementById('hero');
+const video = document.getElementById('video');
+const poster = hero.querySelector('.poster');
+const actions = document.getElementById('actions');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (p, a, b) => { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const bands = [...hero.querySelectorAll('.band')].map((el, i) => {
+  const t = el.querySelector('[data-split]');
+  const text = t.textContent, words = text.split(' '), r = rng(i + 7);
+  t.textContent = '';
+  const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+  const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+  words.forEach((w, n) => {
+    const s = document.createElement('span'); s.className = 'w'; s.textContent = w;
+    s.style.setProperty('--th', (n / words.length * .35 + r() * .04).toFixed(3));
+    vis.append(s, ' ');
+  });
+  t.append(sr, vis);
+  return { el, a:+el.dataset.a, b:+el.dataset.b, op:-1, k:-1 };
+});
+
+function render(p) {
+  bands.forEach((b, i) => {
+    const f = .035;
+    const inO = i === 0 ? 1 : smooth(p, b.a, b.a + f);
+    const outO = i === bands.length - 1 ? 1 : 1 - smooth(p, b.b - f, b.b);
+    const op = Math.round(inO * outO * 100) / 100;
+    const k = clamp((p - b.a) / .09, 0, 1);
+    if (op !== b.op) { b.el.style.opacity = op; b.el.style.visibility = op > 0 ? 'visible' : 'hidden'; b.op = op; }
+    if (k !== b.k) { b.el.style.setProperty('--k', k.toFixed(3)); b.k = k; }
+  });
+  actions.classList.toggle('on', p > .82);
+}
+
+const TOTAL = 9000;               // duração da animação em milissegundos
+let t = 0, last = 0, raf = null, onScreen = true, mode = 'idle';
+function frame(now) {
+  const dt = Math.min(100, now - (last || now)); last = now;
+  t += dt;
+  const p = clamp(t / TOTAL, 0, 1);
+  render(p);
+  raf = p < 1 ? requestAnimationFrame(frame) : null;
+}
+function run() { if (raf === null && t < TOTAL && onScreen && mode === 'play') { last = 0; raf = requestAnimationFrame(frame); if (video.paused && !video.ended) video.play().catch(() => {}); } }
+function stop() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } video.pause(); }
+function showFinal() { stop(); mode = 'final'; t = TOTAL; poster.style.backgroundImage = "url('assets/hero-ending.jpg')"; hero.classList.remove('video-ready'); render(1); }
+
+function play() {
+  stop(); mode = 'play'; t = 0;
+  poster.style.backgroundImage = "url('assets/hero-poster.jpg')";
+  render(0);
+  if (!video.getAttribute('src')) video.src = 'assets/hero-scrub.mp4'; else video.currentTime = 0;
+  video.playbackRate = video.defaultPlaybackRate = 6.04 / (TOTAL / 1000);
+  const begin = () => { if (mode !== 'play') return; hero.classList.add('video-ready'); run(); };
+  video.play().then(begin).catch(() => {           // vídeo bloqueado ou ausente: o texto anima sobre a imagem final
+    if (mode !== 'play') return;
+    poster.style.backgroundImage = "url('assets/hero-ending.jpg')"; run();
+  });
+}
+document.getElementById('replay').addEventListener('click', play);
+new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (mode !== 'play') return; if (onScreen) run(); else stop(); }, {threshold:.15}).observe(hero);
+document.addEventListener('visibilitychange', () => { if (mode !== 'play') return; if (document.hidden) stop(); else run(); });
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+still.addEventListener('change', e => {
+  if (e.matches) { showFinal(); document.querySelectorAll('.reveal,.fall').forEach(el => el.classList.add('in')); }
+  else play();
+});
+if (still.matches) showFinal(); else play();
+})();
+</script>
+</body>
+</html>
