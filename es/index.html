@@ -247,6 +247,8 @@ footer{position:relative}
 .mapa-note a{color:var(--accent-muted)}
 .mapa-acoes{max-width:1100px;margin:14px auto 0}
 .mapa-acoes button{min-height:44px}
+.mapa-acoes h3{font:400 clamp(26px,3vw,38px)/1.15 var(--display);color:var(--accent-muted);margin-bottom:8px}
+.mapa-acoes p{color:var(--text-primary);margin-bottom:16px}
 .pino-aqui span{display:inline-block;white-space:nowrap;background:var(--accent-muted);color:var(--canvas);font:600 13px var(--body);padding:6px 12px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.5);transform:translate(-50%,-50%)}
 .leaflet-popup-content{font-family:var(--body);font-size:14px;line-height:1.4;margin:10px 12px}
 .leaflet-popup-content b{display:block;font-size:15px;margin-bottom:2px}
@@ -520,7 +522,7 @@ footer .brand img{width:min(100%,640px);height:auto}
     <p class="lede">Los pines muestran nuestras tiendas en Belém y la región. Las direcciones completas están en la lista de arriba.</p>
   </div>
   <div id="mapa-lojas" class="mapa-lojas" role="region" aria-label="Mapa com as lojas Cairu"></div>
-  <div class="mapa-acoes"><button class="ghost" type="button" id="mapa-locate">Mostrar dónde estoy</button></div>
+  <div class="mapa-acoes"><h3>Mira qué Cairu está más cerca de ti ahora</h3><p>Solo toca el botón de abajo y verlo en el mapa.</p><button class="ghost" type="button" id="mapa-locate">Mostrar dónde estoy</button></div>
   <p class="mapa-note">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>. Ubicaciones aproximadas.</p>
 </section>
 
