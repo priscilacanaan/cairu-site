@@ -140,6 +140,7 @@ footer{background:#170914;padding:50px clamp(20px,6vw,110px);color:var(--text-se
 body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
 
 .flavors{align-items:start}.shots{display:grid;gap:14px}.shots img{width:100%;height:auto}
+.shots .video-wrap{margin:0;max-width:none;aspect-ratio:16/9}
 .combos{background:var(--panel)}
 .combos .head{max-width:760px;margin-bottom:46px}
 .combos ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -223,6 +224,8 @@ html{scroll-behavior:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:900px){.navbtns .btn{padding:8px 14px;font-size:13px}}
 footer{position:relative}
+.sac{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.sac .btn{font-size:14px;min-height:44px}
 .insta{padding-top:clamp(40px,5vw,70px);text-align:center}
 .insta-head{max-width:640px;margin:0 auto 30px}
 .insta-head .lede{margin:0 auto}
@@ -322,6 +325,10 @@ footer{position:relative}
   <div class="shots">
     <div class="photo"><img src="assets/frutas.jpg" alt="Cupuaçu, bacuri, taperebá e açaí sobre uma mesa roxa" width="1600" height="1195" loading="lazy"></div>
     <div class="photo"><img src="assets/vitrine.jpg" alt="Vitrine da Cairu com várias cubas de sorvete coloridas" width="1195" height="496" loading="lazy"></div>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube-nocookie.com/embed/i_YVryVWiFM?rel=0&modestbranding=1&playsinline=1" title="Vídeo da Cairu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <span class="video-cover" aria-hidden="true"></span>
+    </div>
   </div>
   <div class="reveal">
     <h2 class="title">Nunca ouviu falar? Melhor ainda.</h2>
@@ -342,10 +349,6 @@ footer{position:relative}
     <p class="year">1964</p>
     <h2 class="title">Uma história de gerações</h2>
     <p class="lede">Um menino de 13 anos saiu sozinho do Líbano e chegou a Belém. Casou com uma paraense. A família aprendeu a olhar para as frutas da região, e em 1964 abriu a primeira loja, no Reduto.</p>
-    <div class="video-wrap">
-      <iframe src="https://www.youtube-nocookie.com/embed/i_YVryVWiFM?rel=0&modestbranding=1&playsinline=1" title="Vídeo da Cairu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <span class="video-cover" aria-hidden="true"></span>
-    </div>
   </div>
 </section>
 
@@ -366,7 +369,7 @@ footer{position:relative}
     <p class="kicker">da padaria</p>
     <h2 class="title">Tem festa? Tem pão delícia.</h2>
     <p class="lede">Presença querida nas festas de família e nos aniversários.</p>
-    <a class="btn pao-btn" href="https://wa.me/5591985840812?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda%20de%20p%C3%A3o%20del%C3%ADcia." target="_blank" rel="noopener">Faça sua encomenda</a>
+    <a class="btn pao-btn" href="https://wa.me/5591991002237?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda%20de%20p%C3%A3o%20del%C3%ADcia." target="_blank" rel="noopener">Faça sua encomenda</a>
   </div>
   <div class="photo"><img src="assets/pao-delicia.jpg" alt="Pães delícia macios empilhados em uma tábua de madeira" width="1600" height="1195" loading="lazy"></div>
 </section>
@@ -534,6 +537,7 @@ footer{position:relative}
 <footer>
   <p class="cnpj">Sorveteria Cairu · CNPJ [a confirmar] · [razão social a confirmar]</p>
   <p class="langs"><a href="index.html">Português</a> · <a href="en/index.html">English</a> · <a href="es/index.html">Español</a></p>
+  <div class="sac"><a class="btn ghost" href="https://wa.me/5591985840812" target="_blank" rel="noopener">SAC · WhatsApp (91) 8584-0812</a><a class="btn ghost" href="mailto:ouvidoria@sorvetescairu.com.br">Ouvidoria · ouvidoria@sorvetescairu.com.br</a></div>
   <div class="legalnav"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a></div>
   <span class="brand"><img src="assets/logo-cairu.png" alt="Cairu" width="600" height="342"></span>
   <a href="https://www.instagram.com/sorveteriacairu/" rel="noopener" target="_blank">Instagram @sorveteriacairu</a>
