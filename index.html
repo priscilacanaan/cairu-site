@@ -169,7 +169,11 @@ footer .brand img{height:70px}
 .media video{object-position:74% 50%}
 .scrim{display:none}
 .copy{position:static;width:auto;padding:24px 20px 10px;justify-content:flex-start}
+.bands{display:flex;flex-direction:column;gap:22px}
 .band{align-self:start}
+.band h1,.band h2{font-size:clamp(30px,8.4vw,38px)}
+.band .long{font-size:clamp(26px,7.2vw,32px)}
+.copy{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -642,7 +646,16 @@ const bands = [...hero.querySelectorAll('.band')].map((el, i) => {
   return { el, a:+el.dataset.a, b:+el.dataset.b, op:-1, k:-1 };
 });
 
+const narrowHero = matchMedia('(max-width:720px),(orientation:portrait) and (max-width:1024px)');
 function render(p) {
+  if (narrowHero.matches) {
+    bands.forEach(b => {
+      if (b.op !== 1) { b.el.style.opacity = 1; b.el.style.visibility = 'visible'; b.op = 1; }
+      if (b.k !== 1) { b.el.style.setProperty('--k', 1); b.el.querySelectorAll('.w').forEach(w => w.style.setProperty('--k', 1)); b.k = 1; }
+    });
+    actions.classList.add('on');
+    return;
+  }
   bands.forEach((b, i) => {
     const f = .035;
     const inO = i === 0 ? 1 : smooth(p, b.a, b.a + f);
