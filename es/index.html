@@ -191,6 +191,9 @@ html{scroll-behavior:auto}
 .wide{margin:0 clamp(20px,6vw,110px) clamp(40px,5vw,70px)}
 .wide img{width:100%;height:auto;border-radius:28px}
 .wide img.potes-img{width:min(420px,100%);display:block;margin:0 auto}
+.wide.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;justify-items:center}
+.wide.pair img{width:min(340px,100%);height:auto;border-radius:28px;margin:0}
+@media (max-width:700px){.wide.pair{grid-template-columns:1fr}}
 .legal{max-width:880px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,6vw,110px)}
 .legal h2{font:400 clamp(30px,3.6vw,48px)/1.2 var(--display);margin-bottom:18px}
 .legal p{color:var(--text-secondary);margin-bottom:14px;font-size:16px}
@@ -314,7 +317,7 @@ footer .brand img{width:min(100%,640px);height:auto}
   </ul>
 </section>
 
-<figure class="wide"><img class="potes-img" src="../assets/potes.jpg" alt="Potes de helado Cairu apilados con sabores como Bacuri, Açaí, Tapioca y Mestiço" width="352" height="414" loading="lazy"></figure>
+<div class="wide pair"><img class="potes-img" src="../assets/potes.jpg" alt="Potes de helado Cairu apilados con sabores como Bacuri, Açaí, Tapioca y Mestiço" width="352" height="414" loading="lazy"><img src="../assets/pote-acai.png" alt="Vaso de helado de açaí Cairu con cucharas de colores" width="296" height="458" loading="lazy"></div>
 
 <section id="sabores" class="flavors">
   <div class="shots">
