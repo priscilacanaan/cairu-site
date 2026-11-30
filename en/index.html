@@ -140,6 +140,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 @media (hover:hover) and (pointer:fine){.combos li:hover{transform:translateY(-6px)}}
 .combos li i{display:block;width:56px;height:56px;border-radius:50%;background:var(--c);margin-bottom:18px;animation:breathe 6s var(--ease-soft) -2s infinite}
 .combos li h3{font:400 30px/1.25 var(--display);margin-bottom:8px}
+.combos li img.combo-pic{display:block;width:110px;height:auto;margin-bottom:18px}
 .combos li strong{display:block;color:var(--accent-muted);font-weight:600;margin-bottom:10px}
 .combos li p{color:var(--text-secondary);font-size:16px}
 .takeaway{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;max-width:1200px;margin:0 auto}
@@ -189,6 +190,7 @@ html{scroll-behavior:auto}
 .btn.ifood:hover{background:#C4141F}
 .wide{margin:0 clamp(20px,6vw,110px) clamp(40px,5vw,70px)}
 .wide img{width:100%;height:auto;border-radius:28px}
+.wide img.potes-img{width:min(420px,100%);display:block;margin:0 auto}
 .legal{max-width:880px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,6vw,110px)}
 .legal h2{font:400 clamp(30px,3.6vw,48px)/1.2 var(--display);margin-bottom:18px}
 .legal p{color:var(--text-secondary);margin-bottom:14px;font-size:16px}
@@ -306,12 +308,12 @@ footer .brand img{width:min(100%,640px);height:auto}
   <ul class="reveal">
     <li style="--c:#B98555"><i aria-hidden="true"></i><h3>Carimbó</h3><strong>Pará nut with cupuaçu jam</strong><p>Creamy nut meets sweet-tart cupuaçu. Every spoonful switches between the two.</p></li>
     <li style="--c:#A9719A"><i aria-hidden="true"></i><h3>Mestiço</h3><strong>Açaí with tapioca</strong><p>Rich purple açaí next to soft white tapioca. Two favorites in one cone.</p></li>
-    <li style="--c:#7D3A5C"><i aria-hidden="true"></i><h3>Paraense</h3><strong>Açaí with tapioca flour</strong><p>Açaí with tapioca flour pearls, the way many people eat açaí in Pará.</p></li>
+    <li style="--c:#7D3A5C"><img class="combo-pic" src="../assets/picole-roxo-paraense-transparente.png" alt="Cairu purple Paraense popsicle" width="110" height="169" loading="lazy"><h3>Paraense</h3><strong>Açaí with tapioca flour</strong><p>Açaí with tapioca flour pearls, the way many people eat açaí in Pará.</p></li>
     <li style="--c:#F6F0E1"><i aria-hidden="true"></i><h3>Tapioca</h3><strong>The light taste of cassava</strong><p>Mild and creamy, great on its own and paired with açaí and tart fruits.</p></li>
   </ul>
 </section>
 
-<figure class="wide"><img src="../assets/potes.jpg" alt="Potes de sorvete Cairu empilhados com sabores como Bacuri, Açaí, Tapioca e Mestiço" width="1400" height="1048" loading="lazy"></figure>
+<figure class="wide"><img class="potes-img" src="../assets/potes.jpg" alt="Cairu ice cream cups stacked with flavors such as Bacuri, Açaí, Tapioca and Mestiço" width="352" height="414" loading="lazy"></figure>
 
 <section id="sabores" class="flavors">
   <div class="shots">
