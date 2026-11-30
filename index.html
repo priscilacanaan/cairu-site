@@ -192,7 +192,13 @@ html{scroll-behavior:auto}
 .sempre h3{font:400 13px var(--mono);color:var(--accent-muted);margin-top:0}
 .sempre .chips{margin:10px 0 0}
 
-.navbtns{display:flex;gap:10px;align-items:center}
+.navbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.navbtns .btn{white-space:nowrap}
+.langsw{display:flex;align-items:center;gap:6px;font:400 13px var(--mono);color:var(--text-secondary)}
+.langsw a{color:var(--text-secondary);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 3px}
+.langsw a:hover,.langsw a:focus-visible{color:var(--accent-muted)}
+.langsw a[aria-current]{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
+.langsw span{opacity:.6}
 .btn.ifood{background:#C81A26}
 .btn.ifood:hover{background:#C4141F}
 .wide{margin:0 clamp(20px,6vw,110px) clamp(40px,5vw,70px)}
@@ -263,6 +269,7 @@ footer{position:relative}
     <li><a href="#perguntas">Perguntas</a></li>
   </ul>
   <div class="navbtns">
+    <div class="langsw" aria-label="Idioma"><a href="index.html" aria-current="page" lang="pt-BR">PT</a><span aria-hidden="true">·</span><a href="en/index.html" lang="en">EN</a><span aria-hidden="true">·</span><a href="es/index.html" lang="es">ES</a></div>
     <a class="btn ifood" href="https://www.ifood.com.br/delivery/belem-pa/cairu-sorveteria-umarizal/21fdb2f0-23c7-471b-8f52-347c27dd786c" target="_blank" rel="noopener">Peça no iFood</a>
     <a class="btn" href="#lojas">Lojas</a>
   </div>
