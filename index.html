@@ -97,6 +97,9 @@ section h2.title{font:400 clamp(34px,4.6vw,66px)/1.18 var(--display);margin-bott
 .tasting h3{font:400 26px/1.3 var(--display)}
 
 .story{text-align:center}.story .lede{margin:0 auto;max-width:56ch;font-size:21px}
+.video-wrap{position:relative;aspect-ratio:16/9;max-width:900px;margin:44px auto 0;border-radius:24px;overflow:hidden;border:1px solid rgba(248,238,223,.18);background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cover{position:absolute;top:0;left:0;right:0;height:64px;pointer-events:auto;background:transparent}
 .story .year{font:400 clamp(90px,13vw,200px)/1 var(--display);color:var(--accent-muted);animation:breathe 7s var(--ease-soft) -2s infinite}
 @keyframes breathe{50%{opacity:.72}}
 
@@ -339,6 +342,10 @@ footer{position:relative}
     <p class="year">1964</p>
     <h2 class="title">Uma história de gerações</h2>
     <p class="lede">Um menino de 13 anos saiu sozinho do Líbano e chegou a Belém. Casou com uma paraense. A família aprendeu a olhar para as frutas da região, e em 1964 abriu a primeira loja, no Reduto.</p>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube-nocookie.com/embed/i_YVryVWiFM?rel=0&modestbranding=1&playsinline=1" title="Vídeo da Cairu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <span class="video-cover" aria-hidden="true"></span>
+    </div>
   </div>
 </section>
 
