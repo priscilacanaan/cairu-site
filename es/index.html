@@ -203,6 +203,7 @@ html{scroll-behavior:auto}
 @keyframes ck{from{opacity:0;transform:translateY(12px)}}
 .cookies:not([open]){display:none}
 .cookies form{margin:0}
+.ck-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:900px){.navbtns .btn{padding:8px 14px;font-size:13px}}
 footer{position:relative}
@@ -516,7 +517,7 @@ footer{position:relative}
 <dialog id="cookies" class="cookies" aria-labelledby="ck-title" aria-describedby="ck-desc">
   <h2 id="ck-title" class="sr">Aviso de cookies</h2>
   <p id="ck-desc">Solo usamos el almacenamiento de tu navegador para recordar que viste este aviso. No usamos cookies publicitarias. <a href="privacidade.html">Política de privacidad</a></p>
-  <form method="dialog"><button class="btn" type="submit" id="cookie-ok">Entendido</button></form>
+  <form method="dialog" class="ck-actions"><button class="ghost" type="submit" value="dismiss" id="cookie-dismiss">Descartar</button><button class="btn" type="submit" value="essentials" id="cookie-ok">Solo esenciales</button></form>
 </dialog>
 
 <script>
@@ -525,7 +526,7 @@ const aviso = document.getElementById('cookies');
 let jaVisto = false;
 try { jaVisto = !!localStorage.getItem('cairu-aviso'); } catch (e) {}
 if (!jaVisto) aviso.show();
-aviso.addEventListener('close', () => { try { localStorage.setItem('cairu-aviso', '1'); } catch (e) {} });
+aviso.addEventListener('close', () => { if (aviso.returnValue === 'dismiss') return; try { localStorage.setItem('cairu-aviso', '1'); } catch (e) {} });
 'use strict';
 const lojas = [
 ['Estação das Docas','Blvd. Castilhos França, 707, Campina, Belém'],
