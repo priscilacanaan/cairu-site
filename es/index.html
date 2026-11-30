@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -244,6 +244,16 @@ footer{position:relative}
 .pino-aqui span{display:inline-block;white-space:nowrap;background:var(--accent-muted);color:var(--canvas);font:600 13px var(--body);padding:6px 12px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.5);transform:translate(-50%,-50%)}
 .leaflet-popup-content{font-family:var(--body);font-size:14px;line-height:1.4;margin:10px 12px}
 .leaflet-popup-content b{display:block;font-size:15px;margin-bottom:2px}
+.foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;max-width:1100px;width:100%;margin:0 auto}
+.foot-col{display:grid;gap:12px;align-content:start;justify-items:start}
+.foot-col .sac{margin:0}
+.social{display:flex;flex-wrap:wrap;gap:8px 18px}
+.social a{min-height:44px;display:inline-flex;align-items:center;color:var(--text-primary)}
+.cnpj{position:static;margin:0;font-size:13px}
+.work-btn{margin-top:4px}
+footer .brand{display:flex;justify-content:center;margin-top:36px}
+footer .brand img{width:min(100%,640px);height:auto}
+@media (max-width:720px){.foot-cols{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -278,9 +288,8 @@ footer{position:relative}
   <div class="copy">
     <div class="bands">
       <div class="band fx-drop" data-a="0" data-b="0.24"><h1 data-split>¿Se te hace la boca agua?</h1></div>
-      <div class="band fx-fruit" data-a="0.25" data-b="0.50"><h2 data-split>Bacuri. Cupuaçu. Taperebá. Açaí.</h2></div>
-      <div class="band fx-depth" data-a="0.51" data-b="0.75"><h2 class="long" data-split>El sabor de la Amazonía, hecho en Belém desde 1964.</h2></div>
-      <div class="band fx-rise" data-a="0.76" data-b="1"><h2 class="long" data-split>Tu cono te espera.</h2></div>
+      <div class="band fx-fruit" data-a="0.25" data-b="0.50"><h2 data-split>Bacuri. Cupuaçu. Açaí.</h2></div>
+      <div class="band fx-rise" data-a="0.51" data-b="1"><h2 class="long" data-split>Tu cono te espera.</h2></div>
     </div>
     <div class="actions" id="actions">
       <a class="btn" href="https://wa.me/5591985840812?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Haz tu pedido</a>
@@ -520,18 +529,53 @@ footer{position:relative}
 </main>
 
 <footer>
-  <p class="cnpj">Sorveteria Cairu · CNPJ [por confirmar] · [razão social por confirmar]</p>
-  <p class="langs"><a href="../index.html">Português</a> · <a href="../en/index.html">English</a> · <a href="../es/index.html">Español</a></p>
-  <div class="sac"><a class="btn ghost" href="https://wa.me/5591985840812" target="_blank" rel="noopener">Atención al cliente · WhatsApp (91) 8584-0812</a><a class="btn ghost" href="mailto:ouvidoria@sorvetescairu.com.br">Defensoría · ouvidoria@sorvetescairu.com.br</a></div>
-  <div class="legalnav"><a href="privacidade.html">Política de privacidad</a><a href="termos.html">Términos de uso</a></div>
+  <div class="foot-cols">
+    <div class="foot-col">
+      <p class="cnpj">Sorveteria Cairu · CNPJ [por confirmar] · [razón social por confirmar]</p>
+      <p class="langs"><a href="../index.html">Português</a> · <a href="../en/index.html">English</a> · <a href="index.html">Español</a></p>
+      <div class="legalnav"><a href="privacidade.html">Política de privacidad</a><a href="termos.html">Términos de uso</a></div>
+      <a class="btn ghost work-btn" href="trabalhe-conosco.html">Trabaja con nosotros</a>
+    </div>
+    <div class="foot-col">
+      <div class="sac"><a class="btn ghost" href="https://wa.me/5591985840812" target="_blank" rel="noopener">Atención al cliente · WhatsApp (91) 8584-0812</a><a class="btn ghost" href="mailto:ouvidoria@sorvetescairu.com.br">Defensoría · ouvidoria@sorvetescairu.com.br</a></div>
+      <div class="social"><a href="https://www.instagram.com/sorveteriacairu/" rel="noopener" target="_blank">Instagram @sorveteriacairu</a><a href="https://web.facebook.com/Sorveteriacairuoficial/" rel="noopener" target="_blank">Facebook /Sorveteriacairuoficial</a></div>
+    </div>
+  </div>
   <span class="brand"><img src="../assets/logo-cairu.png" alt="Cairu" width="600" height="342"></span>
-  <a href="https://www.instagram.com/sorveteriacairu/" rel="noopener" target="_blank">Instagram @sorveteriacairu</a>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Sorveteria Cairu",
+    "legalName": "[PREENCHER: razão social]",
+    "taxID": "[PREENCHER: CNPJ]",
+    "url": "[PREENCHER: endereço do site, ex. https://www.seudominio.com.br/]",
+    "logo": "[PREENCHER: endereço da logo, ex. https://www.seudominio.com.br/assets/logo-cairu.png]",
+    "description": "Helados y paletas de frutas de la Amazonía, hechos en Belém desde 1964.",
+    "foundingDate": "1964",
+    "telephone": "+55-91-8584-0812",
+    "email": "ouvidoria@sorvetescairu.com.br",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[PREENCHER: endereço da sede]",
+      "addressLocality": "Belém",
+      "addressRegion": "PA",
+      "postalCode": "[PREENCHER: CEP da sede]",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "https://www.instagram.com/sorveteriacairu/",
+      "https://web.facebook.com/Sorveteriacairuoficial/",
+      "https://www.ifood.com.br/delivery/belem-pa/cairu-sorveteria-umarizal/21fdb2f0-23c7-471b-8f52-347c27dd786c"
+    ]
+  }
+  </script>
 </footer>
 
 <dialog id="cookies" class="cookies" aria-labelledby="ck-title" aria-describedby="ck-desc">
   <h2 id="ck-title" class="sr">Aviso de cookies</h2>
   <p id="ck-desc">Solo usamos el almacenamiento de tu navegador para recordar que viste este aviso. No usamos cookies publicitarias. <a href="privacidade.html">Política de privacidad</a></p>
-  <form method="dialog" class="ck-actions"><button class="ghost" type="submit" value="dismiss" id="cookie-dismiss">Descartar</button><button class="btn" type="submit" value="essentials" id="cookie-ok">Solo esenciales</button></form>
+  <form method="dialog" class="ck-actions"><button class="ghost" type="submit" value="reject">Rechazar</button><button class="ghost" type="submit" value="essentials">Solo esenciales</button><button class="btn" type="submit" value="accept" id="cookie-ok">Aceptar</button></form>
 </dialog>
 
 <script>
@@ -540,7 +584,7 @@ const aviso = document.getElementById('cookies');
 let jaVisto = false;
 try { jaVisto = !!localStorage.getItem('cairu-aviso'); } catch (e) {}
 if (!jaVisto) aviso.show();
-aviso.addEventListener('close', () => { if (aviso.returnValue === 'dismiss') return; try { localStorage.setItem('cairu-aviso', '1'); } catch (e) {} });
+aviso.addEventListener('close', () => { try { localStorage.setItem('cairu-aviso', '1'); } catch (e) {} });
 'use strict';
 const lojas = [
 ['Estação das Docas','Blvd. Castilhos França, 707, Campina, Belém'],
