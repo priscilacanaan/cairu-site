@@ -564,7 +564,7 @@ const sabores = {
 ['Cupuaçu','#EBDDB5','A cacao relative. Strong aroma, tart taste and very creamy.'],
 ['Graviola','#E8EBC8','Sweet and fragrant, with a tart undertone.'],
 ['Mangaba','#F0D68A','A delicate fruit, sweet and slightly tart.'],
-['Muruci','#E9C84A','Small, yellow and intense. A scent you won't forget.'],
+['Muruci','#E9C84A','Small, yellow and intense. A scent you won\'t forget.'],
 ['Taperebá','#F2B21B','Called cajá in other regions. Yellow, citrusy and refreshing.'],
 ['Uxi','#C98A3D','A forest fruit with a strong, lightly sweet flavor.']],
 'House combinations': [
@@ -672,7 +672,7 @@ function play() {
   stop(); mode = 'play'; t = 0;
   poster.style.backgroundImage = "url('../assets/hero-poster.jpg')";
   render(0);
-  if (!video.getAttribute('src')) video.src = 'assets/hero-scrub.mp4'; else video.currentTime = 0;
+  if (!video.getAttribute('src')) video.src = '../assets/hero-scrub.mp4'; else video.currentTime = 0;
   video.playbackRate = video.defaultPlaybackRate = 6.04 / (TOTAL / 1000);
   const begin = () => { if (mode !== 'play') return; hero.classList.add('video-ready'); run(); };
   video.play().then(begin).catch(() => {           // vídeo bloqueado ou ausente: o texto anima sobre a imagem final

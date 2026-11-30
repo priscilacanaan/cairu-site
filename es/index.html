@@ -672,7 +672,7 @@ function play() {
   stop(); mode = 'play'; t = 0;
   poster.style.backgroundImage = "url('../assets/hero-poster.jpg')";
   render(0);
-  if (!video.getAttribute('src')) video.src = 'assets/hero-scrub.mp4'; else video.currentTime = 0;
+  if (!video.getAttribute('src')) video.src = '../assets/hero-scrub.mp4'; else video.currentTime = 0;
   video.playbackRate = video.defaultPlaybackRate = 6.04 / (TOTAL / 1000);
   const begin = () => { if (mode !== 'play') return; hero.classList.add('video-ready'); run(); };
   video.play().then(begin).catch(() => {           // vídeo bloqueado ou ausente: o texto anima sobre a imagem final
