@@ -27,6 +27,14 @@ footer{padding:30px clamp(20px,6vw,60px) 40px;border-top:1px solid rgba(248,238,
 footer a{color:var(--text-primary)}
 
 .logo-chip,header img,footer .brand img{background:#F8EEDF;border-radius:16px;padding:6px 12px;box-sizing:content-box}
+
+footer{background:#170914;padding:50px clamp(20px,6vw,110px);color:var(--text-secondary);font-size:15px;display:grid;gap:10px}
+footer{position:relative}
+footer .brand{display:flex;justify-content:center;margin-top:36px}
+footer .brand img{width:min(100%,640px);height:auto}
+.langs a{min-height:44px;display:inline-flex;align-items:center}
+.legalnav{display:flex;flex-wrap:wrap;gap:18px}
+.legalnav a{color:var(--text-primary);min-height:44px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -54,7 +62,19 @@ footer a{color:var(--text-primary)}
 <p>These terms are governed by Brazilian law. The courts of Belém (PA) have jurisdiction over any dispute.</p>
 </main>
 <footer>
-  <p>Sorveteria Maioca · CNPJ [to be confirmed]</p>
+  <div class="foot-cols">
+    <div class="foot-col">
+      <p class="langs"><a href="../index.html">Português</a> · <a href="index.html">English</a> · <a href="../es/index.html">Español</a></p>
+      <div class="legalnav"><a href="privacidade.html">Privacy policy</a><a href="termos.html">Terms of use</a></div>
+      
+    </div>
+    <div class="foot-col">
+      
+      
+    </div>
+  </div>
+  <span class="brand"><img src="../assets/maioca-logo-novo.png" alt="Maioca" width="600" height="342"></span>
+  
 </footer>
 </body>
 </html>
