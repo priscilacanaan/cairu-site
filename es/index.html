@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maioca | Sorvetes de frutas da Amazônia em Belém</title>
+<meta name="description" content="Sorvetes e picolés de frutas da Amazônia e sabores de sempre, em Belém desde 1964. Encuentra la Maioca más cercana de você.">
+<meta name="theme-color" content="#24101F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 16h14L16 31z' fill='%23F2B21B'/%3E%3Ccircle cx='16' cy='11' r='9' fill='%23F8EEDF'/%3E%3C/svg%3E">
+<!-- DEPLOY STEP: preencher com o endereço final -->
+<meta property="og:title" content="Maioca | Sorvetes de frutas da Amazônia em Belém">
+<meta property="og:image" content="../assets/hero-ending.jpg">
+<meta property="og:url" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Figtree:wght@400;600&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#24101F;--panel:#35192E;--accent:#6B1230;--accent-hover:#4F0C22;--accent-muted:#F2B21B;--text-secondary:#D9C4B4;--text-primary:#F8EEDF;
+--display:'Shrikhand',Georgia,serif;--body:'Figtree',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;
+--ease:cubic-bezier(.22,.8,.24,1);--ease-soft:cubic-bezier(.45,.05,.35,1);
+--tshadow:0 1px 2px rgba(14,4,12,.95),0 3px 12px rgba(14,4,12,.78),0 10px 44px rgba(14,4,12,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--text-primary);font:400 18px/1.6 var(--body);animation:pagein .8s var(--ease) both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-muted);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:30;background:var(--text-primary);color:var(--canvas);padding:10px 16px;border-radius:8px}
+.skip:focus{top:12px}
+
+/* fundo único */
+.ambient{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 25% 30%,rgba(120,40,100,.38),transparent 70%),radial-gradient(35% 30% at 78% 70%,rgba(242,178,27,.09),transparent 70%),radial-gradient(30% 30% at 70% 15%,rgba(40,110,70,.12),transparent 70%);animation:drift 70s var(--ease-soft) -12s infinite alternate}
+@keyframes drift{to{transform:translate3d(6%,-5%,0) scale(1.08)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,4vw,52px);background:linear-gradient(rgba(18,6,16,.95) 66%,rgba(18,6,16,0))}
+.brand{font:400 30px/1 var(--display);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav ul{display:flex;gap:28px;list-style:none;font:400 13px var(--mono)}
+nav ul a{text-decoration:none;color:var(--text-primary);display:inline-block;padding:8px 0;transition:color .18s var(--ease)}
+nav ul a:hover{color:var(--accent-muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--accent);color:#fff6ec;font:600 16px var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .2s var(--ease),transform .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--accent-hover);transform:translateY(-2px)}}
+.btn:active,.chip:active,.ghost:active{transform:scale(.97)}
+nav .btn{min-height:44px;padding:8px 18px;font-size:14px}
+
+/* hero: toca sozinho ao abrir a página */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
+.media,.poster,.media video{position:absolute;inset:0;width:100%;height:100%}
+.poster{background:var(--canvas) 70% 45%/cover no-repeat}
+.media video{object-fit:cover;object-position:70% 45%;opacity:0;transition:opacity .5s var(--ease)}
+.hero.video-ready video{opacity:1}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,4,12,.72),rgba(14,4,12,.45) 36%,rgba(14,4,12,0) 62%)}
+.copy{position:absolute;left:clamp(20px,6vw,100px);top:96px;bottom:24px;width:min(46vw,660px);display:flex;flex-direction:column;justify-content:center;gap:24px;text-shadow:var(--tshadow)}
+.bands{display:grid}
+.band{grid-area:1/1;align-self:end;opacity:0;visibility:hidden}
+.band h1,.band h2,.big{font:400 clamp(34px,4.4vw,70px)/1.14 var(--display)}
+.band .long{font-size:clamp(30px,3.6vw,56px)}
+.w{display:inline-block;--kc:clamp(0,calc((var(--k,0) - var(--th,0))*2.8),1);opacity:var(--kc)}
+.fx-drop .w{transform:translateY(calc((1 - var(--kc))*-30px))}
+.fx-fruit .w{transform:translateX(calc((1 - var(--kc))*-44px)) rotate(calc((1 - var(--kc))*-5deg))}
+.fx-fruit .w:nth-child(even){color:var(--accent-muted)}
+.fx-depth h2{transform-origin:left center;transform:scale(calc(.82 + .18*var(--k,0)))}
+.fx-depth .w{--kc:clamp(0,calc(var(--k,0)*1.3),1)}
+.fx-rise .w{transform:translateY(calc((1 - var(--kc))*26px))}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;text-shadow:none;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.actions.on{opacity:1;visibility:visible}
+.ghost{min-height:48px;padding:10px 20px;border-radius:99px;border:1px solid rgba(248,238,223,.5);background:transparent;color:var(--text-primary);font:600 15px var(--body);cursor:pointer}
+
+/* seções */
+section{position:relative;padding:clamp(56px,7vw,96px) clamp(20px,6vw,110px)}
+section h2.title{font:400 clamp(34px,4.6vw,66px)/1.18 var(--display);margin-bottom:22px}
+.kicker{font:400 13px var(--mono);color:var(--accent-muted);margin-bottom:14px}
+.lede{max-width:48ch;color:var(--text-secondary)}
+.reveal>*{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in>*{opacity:1;transform:none}
+.reveal>*:nth-child(2){transition-delay:.09s}.reveal>*:nth-child(3){transition-delay:.18s}.reveal>*:nth-child(4){transition-delay:.27s}.reveal>*:nth-child(5){transition-delay:.36s}
+.fall{display:block;margin:0 auto;width:120px;height:120px;fill:none;stroke:var(--accent-muted);stroke-width:2;stroke-linecap:round;opacity:.75}
+.fall path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease)}
+.fall.in path{stroke-dashoffset:0}
+
+.flavors{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.photo{border-radius:28px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 22px}
+.chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:99px;border:1px solid #8c6a82;background:var(--panel);color:var(--text-primary);font:600 16px var(--body);cursor:pointer;transition:border-color .18s var(--ease),transform .16s var(--ease),background .18s var(--ease)}
+.chip i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+@media (hover:hover) and (pointer:fine){.chip:hover{transform:translateY(-2px);border-color:var(--text-primary)}}
+.chip[aria-pressed="true"]{background:var(--text-primary);color:var(--canvas)}
+.tasting{display:flex;gap:22px;align-items:center;padding:24px;border-radius:24px;background:var(--panel);min-height:170px}
+.tasting svg{flex:0 0 76px;height:100px}
+.tasting .ball{fill:var(--c,#8c6a82);transition:fill .2s var(--ease),transform .45s var(--ease)}
+.tasting h3,.tasting p{transition:opacity .15s var(--ease)}
+.tasting.swap h3,.tasting.swap p{opacity:0}
+@keyframes land{0%{transform:translateY(-26px);opacity:0}60%{transform:translateY(3px);opacity:1}100%{transform:none}}
+.tasting h3{font:400 26px/1.3 var(--display)}
+
+.story{text-align:center}.story .lede{margin:0 auto;max-width:56ch;font-size:21px}
+.story .year{font:400 clamp(90px,13vw,200px)/1 var(--display);color:var(--accent-muted);animation:breathe 7s var(--ease-soft) -2s infinite}
+@keyframes breathe{50%{opacity:.72}}
+
+.proof{text-align:center}
+.proof ol{list-style:none;max-width:900px;margin:40px auto 0}
+.proof li{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:baseline;text-align:left;padding:28px 0;border-top:1px solid rgba(248,238,223,.18)}
+.proof li b{font:400 30px var(--display);color:var(--accent-muted)}
+
+.bread{display:grid;grid-template-columns:1fr 1.25fr;gap:0;align-items:center;padding-right:0}
+.bread .photo{border-radius:28px 0 0 28px;aspect-ratio:4/3}
+.bread>div:first-child{padding-right:40px}
+
+.treat{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start;max-width:1200px;margin:0 auto}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+details{border-bottom:1px solid rgba(248,238,223,.2);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:48px}
+details p{padding-bottom:18px;color:var(--text-secondary);max-width:56ch}
+
+.stores{background:var(--text-primary);color:#2c1226;border-radius:40px 40px 0 0}
+.stores .head{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between;margin-bottom:50px}
+.stores .head img{width:min(640px,100%);height:auto}
+.stores .lede{color:#593a50}
+.stores ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 36px}
+.stores li{padding:22px 0;border-top:1px solid rgba(44,18,38,.2)}
+.stores h3{font:600 19px var(--body)}
+.stores li p{font-size:15px;color:#593a50}
+.stores li a{display:inline-flex;align-items:center;min-height:44px;font:400 13px var(--mono);color:#a8141a}
+footer{background:#170914;padding:50px clamp(20px,6vw,110px);color:var(--text-secondary);font-size:15px;display:grid;gap:10px}
+
+.frost{position:fixed;inset:0;pointer-events:none;z-index:1}
+.frost i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--text-primary);opacity:.16;animation:snow 22s linear infinite}
+@keyframes snow{from{transform:translateY(-10vh)}to{transform:translateY(110vh)}}
+.frost i:nth-child(1){left:8%;animation-delay:-3s}.frost i:nth-child(2){left:23%;animation-delay:-14s;animation-duration:29s}.frost i:nth-child(3){left:47%;animation-delay:-8s}.frost i:nth-child(4){left:66%;animation-delay:-19s;animation-duration:33s}.frost i:nth-child(5){left:81%;animation-delay:-11s;animation-duration:26s}.frost i:nth-child(6){left:93%;animation-delay:-6s}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+
+.flavors{align-items:center}.shots{display:grid;gap:14px}.shots img{width:100%;height:auto}
+.combos{background:var(--panel)}
+.combos .head{max-width:760px;margin-bottom:46px}
+.combos ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.combos li{background:var(--canvas);border:1px solid rgba(248,238,223,.16);border-top:6px solid var(--c);border-radius:22px;padding:26px 22px;transition:transform .35s var(--ease)}
+@media (hover:hover) and (pointer:fine){.combos li:hover{transform:translateY(-6px)}}
+.combos li i{display:block;width:56px;height:56px;border-radius:50%;background:var(--c);margin-bottom:18px;animation:breathe 6s var(--ease-soft) -2s infinite}
+.combos li h3{font:400 30px/1.25 var(--display);margin-bottom:8px}
+.combos li img.combo-pic{display:block;width:110px;height:auto;margin-bottom:18px}
+.combos li strong{display:block;color:var(--accent-muted);font-weight:600;margin-bottom:10px}
+.combos li p{color:var(--text-secondary);font-size:16px}
+.takeaway{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;max-width:1200px;margin:0 auto}
+.takeaway img{width:100%;border-radius:28px}
+@media (max-width:1100px){.combos ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.combos ul{grid-template-columns:1fr}}
+.groups h3{font:400 13px var(--mono);color:var(--accent-muted);margin-top:26px}
+.groups .chips{margin:10px 0 0}
+.groups+.tasting{margin-top:26px}
+.diet{margin-top:22px;padding:18px 22px;border:1px dashed var(--accent-muted);border-radius:18px}
+.proof .row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center;max-width:1100px;margin:30px auto 0}
+.proof .row ol{margin:0}
+.proof .row img{border-radius:24px;transform:rotate(-3deg)}
+.brand img{height:54px;width:auto}
+footer .brand img{height:70px}
+@media (pointer:coarse){nav ul a,summary{min-height:44px}}
+@media (max-width:900px){nav{background:linear-gradient(rgba(18,6,16,.96) 68%,rgba(18,6,16,0))}section{scroll-margin-top:40px}.flavors,.bread,.treat,.proof .row,.takeaway{grid-template-columns:1fr}.takeaway img{max-width:420px;margin:0 auto}.proof .row img{max-width:280px;margin:0 auto}.bread{padding-right:clamp(20px,6vw,110px);gap:30px}.bread .photo{border-radius:28px}.bread>div:first-child{padding-right:0}.treat .float{margin:0 auto}nav ul{display:none}}
+@media (min-aspect-ratio:2/1){.media video{object-position:70% 20%}.poster{background-position:70% 20%}}
+
+@media (max-height:720px) and (min-width:721px){.copy{gap:14px;top:84px;bottom:12px}.band h1,.band h2{font-size:clamp(28px,5.6vh,46px)}}
+/* telas estreitas: vídeo em cima, texto embaixo */
+@media (max-width:720px),(orientation:portrait) and (max-width:1024px){
+.hero{height:auto;min-height:0;overflow:visible}
+.media{position:relative;height:56vh;height:56svh;min-height:340px;overflow:hidden}
+.poster{background-position:74% 50%}
+.media video{object-position:74% 50%}
+.scrim{display:none}
+.copy{position:static;width:auto;padding:24px 20px 10px;justify-content:flex-start}
+.band{align-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition-property:color,background-color,border-color,opacity!important;transition-duration:.15s!important;transition-delay:0s!important}
+.reveal>*{opacity:1;transform:none}
+.fall path{stroke-dashoffset:0}
+}
+
+
+#levar{padding-bottom:40px}
+#perguntas{padding-top:40px}
+.sempre{grid-column:1/-1;margin-top:10px}
+.sempre h3{font:400 13px var(--mono);color:var(--accent-muted);margin-top:0}
+.sempre .chips{margin:10px 0 0}
+
+.navbtns{display:flex;gap:10px;align-items:center}
+.btn.ifood{background:#6B1230}
+.btn.ifood:hover{background:#4F0C22}
+.wide{margin:0 clamp(20px,6vw,110px) clamp(40px,5vw,70px)}
+.wide img{width:100%;height:auto;border-radius:28px}
+.wide img.potes-img{width:min(420px,100%);display:block;margin:0 auto}
+.wide.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;justify-items:center}
+.wide.pair img{width:min(380px,100%);aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:28px;margin:0}
+@media (max-width:700px){.wide.pair{grid-template-columns:1fr}}
+.legal{max-width:880px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,6vw,110px)}
+.legal h2{font:400 clamp(30px,3.6vw,48px)/1.2 var(--display);margin-bottom:18px}
+.legal p{color:var(--text-secondary);margin-bottom:14px;font-size:16px}
+.legal strong{color:var(--text-primary)}
+.legalnav{display:flex;flex-wrap:wrap;gap:18px}
+.legalnav a{color:var(--text-primary);min-height:44px;display:inline-flex;align-items:center}
+.cookies{position:fixed;left:16px;right:auto;bottom:16px;z-index:40;width:min(420px,calc(100vw - 32px));margin:0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:20px;background:#1B0B19;border:1px solid rgba(248,238,223,.2);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:15px}
+.cookies p{margin:0;flex:1 1 320px;color:var(--text-secondary)}
+.cookies a{color:var(--accent-muted)}
+.cookies[open]{display:flex;animation:ck .25s var(--ease)}
+@keyframes ck{from{opacity:0;transform:translateY(12px)}}
+.cookies:not([open]){display:none}
+.cookies form{margin:0}
+.ck-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:900px){.navbtns .btn{padding:8px 14px;font-size:13px}}
+footer{position:relative}
+.sac{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.sac .btn{font-size:14px;min-height:44px}
+.insta{padding-top:clamp(40px,5vw,70px);text-align:center}
+.insta-head{max-width:640px;margin:0 auto 30px}
+.insta-head .lede{margin:0 auto}
+.insta-head .lede a{color:var(--accent-muted)}
+.insta-frame{display:block;width:min(540px,100%);height:560px;margin:0 auto;border:0;border-radius:20px;background:var(--panel)}
+.insta-note{margin:18px auto 0;max-width:60ch;font-size:13px;color:var(--text-secondary)}
+.insta-note a{color:var(--accent-muted)}
+.cnpj{position:absolute;left:16px;bottom:12px;margin:0;font-size:13px;color:var(--text-secondary)}
+.idle-off *,.idle-off *::before,.idle-off *::after{animation-play-state:paused!important}
+.menu{background:var(--canvas)}
+.menu-head{max-width:720px;margin-bottom:34px}
+.menu-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,70px);align-items:start}
+.menu-photo img{width:100%;height:auto;border-radius:28px}
+.menu-visual{display:grid;gap:28px}
+.menu-cone{width:min(340px,80%);height:auto;justify-self:center}
+.menu-tubos{width:min(220px,70%);height:auto;justify-self:center;border-radius:20px}
+.menu-list details{border-bottom:1px solid rgba(248,238,223,.18);padding:4px 0}
+.menu-list summary{cursor:pointer;font:400 clamp(22px,2.4vw,28px)/1.3 var(--display);padding:14px 0;min-height:48px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.menu-list summary::-webkit-details-marker{display:none}
+.menu-list summary::after{content:"+";font:400 22px var(--mono);color:var(--accent-muted);transition:transform .2s var(--ease)}
+.menu-list details[open] summary::after{content:"–"}
+.prices{list-style:none;margin:6px 0 10px}
+.prices li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(248,238,223,.1);color:var(--text-primary)}
+.prices b{color:var(--accent-muted);white-space:nowrap;font-weight:600}
+.menu-list .note{font-size:14px;color:var(--text-secondary);margin:6px 0 14px}
+@media (max-width:900px){.menu-grid{grid-template-columns:1fr}.menu-photo img{max-width:420px;margin:0 auto}}
+.mapa{padding-bottom:20px}
+.pino-maioca span{display:block;width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff6ec;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.mapa-head{max-width:720px;margin:0 auto 30px}
+.mapa-lojas{height:460px;max-width:1100px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid rgba(248,238,223,.18)}
+.mapa-note{max-width:1100px;margin:12px auto 0;font-size:13px;color:var(--text-secondary)}
+.mapa-note a{color:var(--accent-muted)}
+.mapa-acoes{max-width:1100px;margin:14px auto 0}
+.mapa-acoes button{min-height:44px}
+.mapa-acoes h3{font:400 clamp(26px,3vw,38px)/1.15 var(--display);color:var(--accent-muted);margin-bottom:8px}
+.mapa-acoes p{color:var(--text-primary);margin-bottom:16px}
+.pino-aqui span{display:inline-block;white-space:nowrap;background:var(--accent-muted);color:var(--canvas);font:600 13px var(--body);padding:6px 12px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.5);transform:translate(-50%,-50%)}
+.leaflet-popup-content{font-family:var(--body);font-size:14px;line-height:1.4;margin:10px 12px}
+.leaflet-popup-content b{display:block;font-size:15px;margin-bottom:2px}
+.foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;max-width:1100px;width:100%;margin:0 auto}
+.foot-col{display:grid;gap:12px;align-content:start;justify-items:start}
+.foot-col .sac{margin:0}
+.social{display:flex;flex-wrap:wrap;gap:8px 18px}
+.social a{min-height:44px;display:inline-flex;align-items:center;color:var(--text-primary)}
+.cnpj{position:static;margin:0;font-size:13px}
+.work-btn{margin-top:4px}
+footer .brand{display:flex;justify-content:center;margin-top:36px}
+footer .brand img{width:min(100%,640px);height:auto}
+@media (max-width:720px){.foot-cols{grid-template-columns:1fr}}
+
+.logo-chip,header img,footer .brand img{background:#F8EEDF;border-radius:16px;padding:6px 12px;box-sizing:content-box}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="ambient" aria-hidden="true"></div>
+<div class="frost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<nav aria-label="Principal">
+  <a class="brand" href="#main"><img src="../assets/maioca-logo-novo.png" alt="Maioca" width="600" height="342"></a>
+  <ul>
+    <li><a href="#combinacoes">Combinaciones</a></li>
+    <li><a href="#sabores">Sabores</a></li>
+    <li><a href="#perguntas">Preguntas</a></li>
+  </ul>
+  <div class="navbtns">
+    <a class="btn ifood" href="https://www.ifood.com.br/delivery/belem-pa/maioca-alcindo---sorveteria-artesanal-umarizal/4439e113-b730-4f0c-99e6-1d5cded62d0d" target="_blank" rel="noopener">Pide en iFood</a>
+    <a class="btn" href="#lojas">Tiendas</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<header class="hero" id="hero">
+  <div class="media" aria-hidden="true">
+    <div class="poster"></div>
+    <video id="video" muted playsinline preload="none" tabindex="-1"></video>
+    <div class="scrim"></div>
+  </div>
+  <div class="copy">
+    <div class="bands">
+      <div class="band fx-drop" data-a="0" data-b="0.24"><h1 data-split>¿Se te hace la boca agua?</h1></div>
+      <div class="band fx-fruit" data-a="0.25" data-b="0.50"><h2 data-split>Bacuri. Cupuaçu. Açaí.</h2></div>
+      <div class="band fx-rise" data-a="0.51" data-b="1"><h2 class="long" data-split>Tu cono te espera.</h2></div>
+    </div>
+    <div class="actions" id="actions">
+      <a class="btn" href="https://wa.me/5591985840812?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Haz tu pedido</a>
+      <button class="ghost" type="button" id="replay">Ver de nuevo</button>
+    </div>
+  </div>
+</header>
+
+<section id="combinacoes" class="combos">
+  <div class="head reveal">
+    <h2 class="title">Combinaciones de la casa</h2>
+    <p class="lede">Sabores que reúnen ingredientes de Pará al estilo Maioca. ¿Es tu primera vez? Empieza aquí.</p>
+  </div>
+  <ul class="reveal">
+    <li style="--c:#B98555"><h3>Carimbó</h3><strong>Castaña de Pará con dulce de cupuaçu</strong><p>La cremosidad de la castaña se encuentra con el dulce ácido del cupuaçu. Cada cucharada alterna los dos.</p></li>
+    <li style="--c:#A9719A"><h3>Mestiço</h3><strong>Açaí con tapioca</strong><p>El morado intenso del açaí junto al blanco suave de la tapioca. Dos favoritos en el mismo cucurucho.</p></li>
+    <li style="--c:#7D3A5C"><h3>Paraense</h3><strong>Açaí con harina de tapioca</strong><p>Açaí con los granitos de harina de tapioca, como lo toma mucha gente en Pará.</p></li>
+    <li style="--c:#F6F0E1"><h3>Tapioca</h3><strong>El sabor suave de la mandioca</strong><p>Suave y cremoso, va bien solo y combina con açaí y frutas ácidas.</p></li>
+  </ul>
+</section>
+
+
+
+<section id="sabores" class="flavors">
+  <div class="shots"><div class="photo"><img src="../assets/maioca-waffle.png" alt="Waffle con helado de dulce de leche y crema batida" loading="lazy"></div><div class="photo"><img src="../assets/maioca-cafe.png" alt="Cafés helados con crema batida y chocolate" loading="lazy"></div></div>
+  <div class="reveal">
+    <h2 class="title">¿Nunca oíste hablar? Mejor todavía.</h2>
+    <p class="lede">Toca un sabor para conocerlo antes de llegar al mostrador.</p>
+    <div class="groups" id="groups"></div>
+    <div class="tasting" aria-live="polite">
+      <svg viewBox="0 0 76 100" aria-hidden="true"><path d="M16 48h44L38 98z" fill="#D9A15B"/><path class="ball" d="M12 48c-6-2-4-10 1-11C12 18 24 6 38 6s26 12 25 31c5 1 7 9 1 11z"/></svg>
+      <div><h3>¿Cuál será?</h3><p>Elige un sabor arriba.</p></div>
+    </div>
+    <p class="diet">Hay opciones diet. Pregunta en el mostrador qué sabores hay disponibles.</p>
+  </div>
+</section>
+
+<svg class="fall" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 4c-30 24 28 40 0 66"/><path pathLength="1" d="M38 76h44L60 116z"/></svg>
+
+<section id="levar">
+  <div class="takeaway">
+    <img src="../assets/maioca-isopor.png" alt="Isopor com a logo da Maioca" loading="lazy">
+    
+    <div class="reveal">
+      <h2 class="title">Lleva Maioca contigo</h2>
+      <p class="lede">En nuestro isopor con el logo, el sabor de Pará va a casa, a la fiesta o de viaje. Pregunta en la tienda por las opciones para llevar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="treat">
+    <div class="reveal">
+      <h2 class="title">Antes de probar</h2>
+      <details><summary>No conozco las frutas. ¿Por dónde empiezo?</summary><p>Empieza con bacuri, cupuaçu y taperebá, o pide una sugerencia en el mostrador.</p></details>
+      <details><summary>¿Tienen sabores tradicionales?</summary><p>Sí. Las frutas de la Amazonía y los sabores clásicos comparten el mostrador.</p></details>
+      <details><summary>¿Dónde los encuentro?</summary><p>En tiendas y quioscos de Belém, con puntos en Estação das Docas y el aeropuerto, y también en Salinas y Mosqueiro.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="wide pair"><img src="../assets/maioca-bolo.png" alt="Torta arcoíris con grageas" width="400" height="400" loading="lazy"><img src="../assets/maioca-embalagens.png" alt="Envases de helado de Maioca" width="400" height="400" loading="lazy"></div>
+
+<section id="lojas" class="stores">
+  <div class="head">
+    <div class="reveal"><h2 class="title">Encuentra la Maioca más cercana</h2><p class="lede">Elige una tienda y abre la ruta en el mapa.</p></div>
+  </div>
+  <ul id="lista"></ul>
+</section>
+
+<section id="mapa" class="mapa">
+  <div class="reveal mapa-head">
+    <h2 class="title">Dónde estamos</h2>
+    <p class="lede">Los pines muestran nuestras tiendas en Belém y la región. Las direcciones completas están en la lista de arriba.</p>
+  </div>
+  <div id="mapa-lojas" class="mapa-lojas" role="region" aria-label="Mapa com as lojas Maioca"></div>
+  <div class="mapa-acoes"><h3>Mira qué Maioca está más cerca de ti ahora</h3><p>Solo toca el botón de abajo y verlo en el mapa.</p><button class="ghost" type="button" id="mapa-locate">Mostrar dónde estoy</button></div>
+  <p class="mapa-note">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>. Ubicaciones aproximadas.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-cols">
+    <div class="foot-col">
+      <p class="langs"><a href="../index.html">Português</a> · <a href="../en/index.html">English</a> · <a href="index.html">Español</a></p>
+      <div class="legalnav"><a href="privacidade.html">Política de privacidad</a><a href="termos.html">Términos de uso</a></div>
+      
+    </div>
+    <div class="foot-col">
+      
+      
+    </div>
+  </div>
+  <span class="brand"><img src="../assets/maioca-logo-novo.png" alt="Maioca" width="600" height="342"></span>
+  
+</footer>
+
+<dialog id="cookies" class="cookies" aria-labelledby="ck-title" aria-describedby="ck-desc">
+  <h2 id="ck-title" class="sr">Aviso de cookies</h2>
+  <p id="ck-desc">Solo usamos el almacenamiento de tu navegador para recordar que viste este aviso. No usamos cookies publicitarias. <a href="privacidade.html">Política de privacidad</a></p>
+  <form method="dialog" class="ck-actions"><button class="ghost" type="submit" value="reject">Rechazar</button><button class="ghost" type="submit" value="essentials">Solo esenciales</button><button class="btn" type="submit" value="accept" id="cookie-ok">Aceptar</button></form>
+</dialog>
+
+<script>
+(() => {
+const aviso = document.getElementById('cookies');
+let jaVisto = false;
+try { jaVisto = !!localStorage.getItem('maioca-aviso'); } catch (e) {}
+if (!jaVisto) aviso.show();
+aviso.addEventListener('close', () => { try { localStorage.setItem('maioca-aviso', '1'); } catch (e) {} });
+'use strict';
+const lojas = [
+['Cidade Velha','Av. Cidade Velha, 383, Cidade Velha, Belém'],
+['Bernal do Couto','R. Bernal do Couto, 308, Umarizal, Belém'],
+['Alcindo Cacela','Av. Alcindo Cacela, 866, Umarizal, Belém'],
+['João Paulo II','Av. João Paulo II, 523, Marco, Belém'],
+['Curuzú','Tv. Curuzú, 1377, Pedreira, Belém'],
+['Tavares Bastos','Av. Tavares Bastos, 1410, Marambaia, Belém'],
+['Shopping Metrópole','2º piso, Coqueiro, Ananindeua'],];
+const ul = document.getElementById('lista');
+for (const [n, e] of lojas) {
+  const li = document.createElement('li');
+  const h = document.createElement('h3'); h.textContent = n;
+  const p = document.createElement('p'); p.textContent = e;
+  const a = document.createElement('a'); a.textContent = 'Ver en el mapa';
+  a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sorveteria Maioca ' + e + ', PA');
+  a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Ver en el mapa: ' + n);
+  li.append(h, p, a); ul.append(li);
+}
+
+/* sabores: [nome, cor, descrição] */
+const sabores = {
+'De la Amazonía': [
+['Açaí','#6B2352','Intenso y terroso, como lo conoce Pará.'],
+['Bacaba','#8A5A7E','Fruto de palma amazónica, cremoso y suave.'],
+['Bacuri','#F4E7C1','Pulpa blanca, perfumada y cremosa, dulce con un toque ácido.'],
+['Carimbó','#B98555','Castaña de Pará con dulce de cupuaçu.'],
+['Castanha do Pará','#D8BE8E','La castaña de la selva en helado cremoso.'],
+['Cupuaçu','#EBDDB5','Pariente del cacao. Aroma intenso, sabor ácido y muy cremoso.'],
+['Graviola','#E8EBC8','Dulce y perfumada, con un fondo ácido.'],
+['Mangaba','#F0D68A','Fruta delicada, dulce y ligeramente ácida.'],
+['Muruci','#E9C84A','Pequeño, amarillo e intenso. Tiene un perfume inolvidable.'],
+['Taperebá','#F2B21B','En otras regiones se llama cajá. Amarillo, cítrico y refrescante.'],
+['Uxi','#C98A3D','Fruta de la selva, de sabor intenso y ligeramente dulce.']],
+'Combinaciones de la casa': [
+['Carimbó','#B98555','Castaña de Pará con dulce de cupuaçu.'],
+['Mestiço','#A9719A','Açaí con tapioca. El encuentro de dos favoritos.'],
+['Paraense','#7D3A5C','Açaí con harina de tapioca.'],
+['Tapioca','#F6F0E1','Claro y suave, con sabor a tapioca.']],
+'De sempre': [
+['Ameixa','#8E3B56','Dulce, con el sabor marcado de la ciruela.'],
+['Amendoim','#C89A62','Para quien no renuncia al maní.'],
+['Céu azul','#74CBEA','Ese azul que llama la atención en la vitrina.'],
+['Chocolate','#7A4A2E','El clásico que siempre acompaña las frutas.'],
+['Chocolate belga','#4E2A1A','Chocolate de sabor más intenso.'],
+['Chocolate com menta','#9FD6B0','Chocolate con el frescor de la menta.'],
+['Coco','#FBF7EE','Blanco, cremoso y conocido por todos.'],
+['Doce de leite','#C77B35','Dulce, suave y con sabor a infancia.'],
+['Kinder Ovo','#E8C9A0','Uno de los favoritos del mostrador.'],
+['Queijo','#F3D77A','El queso en versión helada y cremosa.'],
+['Trufas','#5A2E24','Para quien ama el chocolate intenso.']]};
+const tasting = document.querySelector('.tasting');
+const groups = document.getElementById('groups');
+const chips = [];
+let swapT;
+for (const [grupo, lista] of Object.entries(sabores)) {
+  const h = document.createElement('h3'); h.textContent = grupo;
+  const box = document.createElement('div'); box.className = 'chips'; box.setAttribute('role','group'); box.setAttribute('aria-label', grupo);
+  for (const [nome, cor, desc] of lista) {
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.style.setProperty('--c', cor); c.setAttribute('aria-pressed','false');
+    c.append(document.createElement('i'), nome);
+    c.addEventListener('click', () => {
+      chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+      tasting.style.setProperty('--c', cor);
+      const ball = tasting.querySelector('.ball');
+      ball.style.transition = 'none'; ball.style.transform = 'translateY(-26px)'; void ball.getBoundingClientRect();
+      ball.style.transition = ''; ball.style.transform = '';
+      clearTimeout(swapT);
+      tasting.classList.add('swap');
+      swapT = setTimeout(() => {
+        tasting.querySelector('h3').textContent = nome;
+        tasting.querySelector('p').textContent = desc;
+        tasting.classList.remove('swap');
+      }, 150);
+    });
+    chips.push(c); box.append(c);
+  }
+  if (grupo !== 'De sempre' && grupo !== 'Combinaciones de la casa') groups.append(h, box);
+}
+
+/* entradas */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.2});
+document.querySelectorAll('.reveal,.fall').forEach(el => io.observe(el));
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+
+/* hero */
+const hero = document.getElementById('hero');
+const video = document.getElementById('video');
+const poster = hero.querySelector('.poster');
+const actions = document.getElementById('actions');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (p, a, b) => { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const bands = [...hero.querySelectorAll('.band')].map((el, i) => {
+  const t = el.querySelector('[data-split]');
+  const text = t.textContent, words = text.split(' '), r = rng(i + 7);
+  t.textContent = '';
+  const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+  const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+  words.forEach((w, n) => {
+    const s = document.createElement('span'); s.className = 'w'; s.textContent = w;
+    s.style.setProperty('--th', (n / words.length * .35 + r() * .04).toFixed(3));
+    vis.append(s, ' ');
+  });
+  t.append(sr, vis);
+  return { el, a:+el.dataset.a, b:+el.dataset.b, op:-1, k:-1 };
+});
+
+function render(p) {
+  bands.forEach((b, i) => {
+    const f = .035;
+    const inO = i === 0 ? 1 : smooth(p, b.a, b.a + f);
+    const outO = i === bands.length - 1 ? 1 : 1 - smooth(p, b.b - f, b.b);
+    const op = Math.round(inO * outO * 100) / 100;
+    const k = clamp((p - b.a) / .09, 0, 1);
+    if (op !== b.op) { b.el.style.opacity = op; b.el.style.visibility = op > 0 ? 'visible' : 'hidden'; b.op = op; }
+    if (k !== b.k) { const v = k.toFixed(3); b.el.style.setProperty('--k', v); b.el.querySelectorAll('.w').forEach(w => w.style.setProperty('--k', v)); b.k = k; }
+  });
+  actions.classList.toggle('on', p > .82);
+}
+
+const TOTAL = 9000;               // duração da animação em milissegundos
+let t = 0, last = 0, raf = null, onScreen = true, mode = 'idle';
+function frame(now) {
+  const dt = Math.min(100, now - (last || now)); last = now;
+  t += dt;
+  const p = clamp(t / TOTAL, 0, 1);
+  render(p);
+  raf = p < 1 ? requestAnimationFrame(frame) : null;
+}
+function run() { if (raf === null && t < TOTAL && onScreen && mode === 'play') { last = 0; raf = requestAnimationFrame(frame); if (video.paused && !video.ended) video.play().catch(() => {}); } }
+function stop() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } video.pause(); }
+function showFinal() { stop(); mode = 'final'; t = TOTAL; poster.style.backgroundImage = "url('../assets/hero-ending.jpg')"; hero.classList.remove('video-ready'); render(1); }
+
+function play() {
+  stop(); mode = 'play'; t = 0;
+  poster.style.backgroundImage = "url('../assets/hero-poster.jpg')";
+  render(0);
+  if (!video.getAttribute('src')) video.src = '../assets/hero-scrub.mp4'; else video.currentTime = 0;
+  video.playbackRate = video.defaultPlaybackRate = 6.04 / (TOTAL / 1000);
+  const begin = () => { if (mode !== 'play') return; hero.classList.add('video-ready'); run(); };
+  video.play().then(begin).catch(() => {           // vídeo bloqueado ou ausente: o texto anima sobre a imagem final
+    if (mode !== 'play') return;
+    poster.style.backgroundImage = "url('../assets/hero-ending.jpg')"; run();
+  });
+}
+document.getElementById('replay').addEventListener('click', play);
+new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (mode !== 'play') return; if (onScreen) run(); else stop(); }, {threshold:.15}).observe(hero);
+document.addEventListener('visibilitychange', () => { if (mode !== 'play') return; if (document.hidden) stop(); else run(); });
+
+const ociosas = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle-off', !e.isIntersecting)), {rootMargin: '200px 0px'});
+['#historia', '#combinacoes', '#perguntas'].forEach(sel => { const el = document.querySelector(sel); if (el) ociosas.observe(el); });
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+still.addEventListener('change', e => {
+  if (e.matches) { showFinal(); document.querySelectorAll('.reveal,.fall').forEach(el => el.classList.add('in')); }
+  else play();
+});
+if (still.matches) showFinal(); else play();
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+  const lojasMapa = [
+    ['Cidade Velha', 'Av. Cidade Velha, 383, Cidade Velha', -1.4601829, -48.5019303],
+    ['Bernal do Couto', 'R. Bernal do Couto, 308, Umarizal', -1.4436789, -48.4875868],
+    ['Alcindo Cacela', 'Av. Alcindo Cacela, 866, Umarizal', -1.4368124, -48.4790164],
+    ['João Paulo II', 'Av. João Paulo II, 523, Marco', -1.4436133, -48.4597787],
+    ['Curuzú', 'Tv. Curuzú, 1377, Pedreira', -1.4345464, -48.4783669],
+    ['Tavares Bastos', 'Av. Tavares Bastos, 1410, Marambaia', -1.4027510, -48.4511734],
+    ['Shopping Metrópole', 'Shopping Metrópole, 2º piso, Coqueiro, Ananindeua', -1.3843695, -48.4108539]
+  ];  const mapa = L.map('mapa-lojas', { scrollWheelZoom: false }).setView([-1.42, -48.47], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(mapa);
+  const pino = L.divIcon({ className: 'pino-maioca', html: '<span></span>', iconSize: [18, 18], iconAnchor: [9, 9] });
+  lojasMapa.forEach(([nome, endereco, lat, lon]) => {
+    L.marker([lat, lon], { icon: pino, alt: 'Loja ' + nome, keyboard: true })
+      .bindPopup('<b>' + nome + '</b>' + endereco)
+      .addTo(mapa);
+  });
+  const bounds = L.latLngBounds(lojasMapa.map(l => [l[2], l[3]]));
+  mapa.fitBounds(bounds, { padding: [30, 30] });
+  const botaoLocal = document.getElementById('mapa-locate');
+  const pinoAqui = L.divIcon({ className: 'pino-aqui', html: '<span>Maioca aquí</span>', iconSize: null });
+  botaoLocal.addEventListener('click', () => {
+    if (!navigator.geolocation) { botaoLocal.textContent = 'Ubicación no disponible'; return; }
+    botaoLocal.disabled = true; botaoLocal.textContent = 'Buscando…';
+    navigator.geolocation.getCurrentPosition(pos => {
+      const ponto = [pos.coords.latitude, pos.coords.longitude];
+      L.marker(ponto, { icon: pinoAqui, interactive: false }).addTo(mapa);
+      mapa.fitBounds(L.latLngBounds(lojasMapa.map(l => [l[2], l[3]]).concat([ponto])), { padding: [30, 30] });
+      botaoLocal.hidden = true;
+    }, () => {
+      botaoLocal.disabled = false; botaoLocal.textContent = 'No pude obtener tu ubicación';
+    }, { timeout: 10000 });
+  });
+})();
+</script>
+</body>
+</html>
+
